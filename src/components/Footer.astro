@@ -13,6 +13,7 @@ const ano = new Date().getFullYear();
     <nav aria-label="Rodapé" class="grid content-start justify-items-center gap-3 text-sm md:justify-items-start">
       <p class="eyebrow mb-1">Navegação</p>
       {nav.map((item) => <a href={item.href} class="text-muted hover:text-gold">{item.label}</a>)}
+      <a href="/lavras" class="text-muted hover:text-gold">Aurion em Lavras</a>
       <a href="/seguranca" class="text-muted hover:text-gold">Segurança e LGPD</a>
       <a href="/privacidade" class="text-muted hover:text-gold">Política de privacidade</a>
       <button type="button" data-cookie-open class="cursor-pointer text-muted hover:text-gold">
@@ -22,6 +23,11 @@ const ano = new Date().getFullYear();
 
     <div class="grid content-start justify-items-center gap-3 text-sm md:justify-items-start">
       <p class="eyebrow mb-1">Contato</p>
+      <a href="/lavras" class="text-muted hover:text-gold">
+        {site.endereco.logradouro}<br />
+        {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}
+      </a>
+      <p class="text-muted">Atendimento em todo o {site.areaAtendimento}</p>
       <a href={`mailto:${site.email}`} class="text-muted hover:text-gold">{site.email}</a>
       <a href={`https://wa.me/${site.whatsapp}`} class="text-muted hover:text-gold">WhatsApp</a>
       <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-gold">LinkedIn</a>

@@ -83,7 +83,14 @@ const heroPorOrigem = isLab
           </label>
           <label class={labelClass}>
             Telefone / WhatsApp
-            <input name="telefone" type="tel" autocomplete="tel" class={inputClass} />
+            <input
+              name="telefone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="(35) 99999-9999"
+              class={inputClass}
+            />
           </label>
           <label id="label-segmento" class:list={[labelClass, 'sm:col-span-2']}>
             Ramo de atuação
@@ -129,6 +136,15 @@ const heroPorOrigem = isLab
           <li>3. Você recebe uma visão clara do problema e dos próximos passos.</li>
         </ol>
 
+        <h2 class="eyebrow mt-10">Sede</h2>
+        <address class="mt-3 text-sm text-muted not-italic">
+          <a href="/lavras" class="hover:text-gold">
+            {site.endereco.logradouro}<br />
+            {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}<br />
+            CEP {site.endereco.cep}
+          </a>
+        </address>
+
         <h2 class="eyebrow mt-10">Prefere outro canal?</h2>
         <div class="mt-3 grid gap-2 text-sm">
           <a href={`mailto:${site.email}`} class="text-gold hover:underline">{site.email}</a>
@@ -141,6 +157,8 @@ const heroPorOrigem = isLab
   </section>
 
   <script>
+    import { MENSAGEM_TELEFONE_INVALIDO, telefoneBrasileiroValido } from '../lib/phone';
+
     const params = new URLSearchParams(window.location.search);
     const origem = params.get('origem');
     const isLab = origem === 'aurion-lab';
@@ -248,6 +266,13 @@ const heroPorOrigem = isLab
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       const data = new FormData(form);
       const texto = (name: string) => String(data.get(name) ?? '');
+      const telefone = texto('telefone').trim();
+
+      if (telefone && !telefoneBrasileiroValido(telefone)) {
+        mostrarErro(MENSAGEM_TELEFONE_INVALIDO);
+        form.querySelector<HTMLInputElement>('input[name="telefone"]')?.focus();
+        return;
+      }
 
       button?.setAttribute('disabled', '');
       status.className = 'text-sm text-muted';

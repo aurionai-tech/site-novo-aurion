@@ -24,6 +24,10 @@ import { comoOperamos, competencias, conceitoMarca, historia, principio, site } 
         <p class="eyebrow">Nossa história</p>
         <div class="mt-8 grid gap-6 text-lg leading-relaxed text-muted">
           {historia.paragrafos.map((p) => <p>{p}</p>)}
+          <p>
+            A sede fica na {site.endereco.logradouro}, {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}.{' '}
+            <a href="/lavras" class="text-gold hover:underline">Desenvolvimento de software em Lavras</a>.
+          </p>
         </div>
       </div>
       <blockquote class="self-end border-l-2 border-gold pl-8">

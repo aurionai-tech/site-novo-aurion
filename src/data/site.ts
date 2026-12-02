@@ -5,6 +5,8 @@
 
 export const site = {
   nome: 'Aurion',
+  razaoSocial: 'Aurion Software LTDA',
+  cnpj: '66.985.716/0001-01',
   assinatura: 'Tecnologia que movimenta valor',
   descricao:
     'A Aurion é uma software house que faz análise de negócio, engenharia de software, inteligência de dados e automação a partir dos processos de cada cliente.',
@@ -12,6 +14,17 @@ export const site = {
   whatsapp: '5535991674020',
   linkedin: 'https://www.linkedin.com/company/labs-aurion/',
   instagram: 'https://www.instagram.com/labs.aurion/',
+  // Sede conforme o CNPJ (Receita Federal). O telefone do cadastro é do contador e não entra no site.
+  endereco: {
+    logradouro: 'Praça Doutor Augusto Silva, 602',
+    bairro: 'Centro',
+    cidade: 'Lavras',
+    estado: 'MG',
+    cep: '37200-154',
+    pais: 'BR',
+  },
+  // Sede em Lavras; atendimento remoto em todo o país.
+  areaAtendimento: 'Brasil',
   // Encarregado de dados (DPO). Aparece em Segurança e na política de privacidade.
   encarregado: 'contato@aurionai.com.br',
 };

@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+
+const origin = Astro.site ?? new URL('https://aurionai.com.br');
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const id = new URL('/#empresa', origin).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': id,
+  name: site.nome,
+  legalName: site.razaoSocial,
+  taxID: site.cnpj,
+  description: site.descricao,
+  url: origin.href,
+  image: new URL('/og-image.png', origin).href,
+  email: site.email,
+  telephone: '+55-35-99167-4020',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.endereco.logradouro,
+    addressLocality: site.endereco.cidade,
+    addressRegion: site.endereco.estado,
+    postalCode: site.endereco.cep,
+    addressCountry: site.endereco.pais,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: site.areaAtendimento,
+  },
+  sameAs: [site.linkedin, site.instagram],
+  mainEntityOfPage: pageUrl,
+};
+
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

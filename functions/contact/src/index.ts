@@ -1,5 +1,6 @@
 import { app, HttpRequest, HttpResponseInit, InvocationContext } from '@azure/functions';
 import { sendGraphMail } from './graph-mail.js';
+import { MENSAGEM_TELEFONE_INVALIDO, telefoneBrasileiroValido } from './phone.js';
 
 const FALLBACK_MAILBOX = 'contato@aurionai.com.br';
 const RATE_LIMIT = 5;
@@ -56,11 +57,12 @@ app.http('contact', {
 
     const nome = field(data, 'nome').replace(/[\r\n]+/g, ' ').slice(0, 120);
     const email = field(data, 'email');
-    const processo = field(data, 'processo');
+    const telefone = field(data, 'telefone');
+    const contexto = field(data, 'contexto') || field(data, 'processo');
 
     if (!nome) return fail(400, 'Informe o seu nome.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return fail(400, 'Informe um e-mail válido.');
-    if (!processo) return fail(400, 'Conte como o processo funciona hoje.');
+    if (telefone && !telefoneBrasileiroValido(telefone)) return fail(400, MENSAGEM_TELEFONE_INVALIDO);
     if (data.lgpd !== true) return fail(400, 'É preciso concordar com a política de privacidade.');
 
     const tenantId = process.env.MICROSOFT_TENANT_ID;
@@ -80,18 +82,12 @@ app.http('contact', {
       `Nome: ${nome}`,
       `Empresa: ${field(data, 'empresa') || 'não informado'}`,
       `E-mail: ${email}`,
-      `Telefone / WhatsApp: ${field(data, 'telefone') || 'não informado'}`,
+      `Telefone / WhatsApp: ${telefone || 'não informado'}`,
       `Ramo de atuação: ${field(data, 'segmento') || 'não informado'}`,
-      `Responsável hoje: ${field(data, 'responsavel') || 'não informado'}`,
+      `Origem: ${field(data, 'origem') || 'site'}`,
       '',
-      'Como o processo funciona hoje:',
-      processo,
-      '',
-      'Onde está a maior dor:',
-      field(data, 'dor') || 'não informado',
-      '',
-      'Sistemas ou ferramentas usados:',
-      field(data, 'sistemas') || 'não informado',
+      'O que você quer resolver:',
+      contexto || 'não informado',
       '',
       `Consentimento LGPD: sim (${new Date().toISOString()})`,
     ].join('\n');
