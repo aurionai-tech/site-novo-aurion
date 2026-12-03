@@ -2,7 +2,8 @@
 import { CLARITY_PROJECT_ID } from 'astro:env/client';
 
 const STORAGE_KEY = 'aurion-cookie-consent';
-const CONSENT_VERSION = 4;
+const CONSENT_VERSION = 5;
+const MEASUREMENT_ID = 'G-ZZ3BQZY7W9';
 const projectId = /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ? CLARITY_PROJECT_ID : '';
 ---
 
@@ -18,8 +19,9 @@ const projectId = /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ? CLARITY_PROJECT_ID :
     <div class="min-w-0">
       <p id="cookie-banner-title" class="eyebrow">Cookies e privacidade</p>
       <p id="cookie-banner-desc" class="mt-2 text-sm leading-relaxed text-muted">
-        Não usamos cookies. Usamos o Microsoft Clarity para ver visitas, cliques, mapa de calor e gravação de sessão. O
-        que você digita no formulário não entra na gravação. A medição só começa se você aceitar.{' '}
+        Não usamos cookies de anúncio. O Google Analytics grava um cookie de medição, e o Microsoft Clarity vê visitas,
+        cliques, mapa de calor e gravação sem cookie. Os dois só começam se você aceitar. O que você digita no
+        formulário não entra na gravação.{' '}
         <a href="/privacidade#cookies" class="text-gold underline-offset-2 hover:underline">Saiba mais</a>
       </p>
     </div>
@@ -30,7 +32,7 @@ const projectId = /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ? CLARITY_PROJECT_ID :
   </div>
 </aside>
 
-<script define:vars={{ STORAGE_KEY, CONSENT_VERSION, projectId }}>
+<script define:vars={{ STORAGE_KEY, CONSENT_VERSION, projectId, MEASUREMENT_ID }}>
   const banner = document.querySelector('[data-cookie-banner]');
   const accept = document.querySelector('[data-cookie-accept]');
   const reject = document.querySelector('[data-cookie-reject]');
@@ -99,13 +101,31 @@ const projectId = /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ? CLARITY_PROJECT_ID :
     semCookie();
   };
 
+  const carregarGoogle = () => {
+    if (window.__aurionAnalytics) return;
+    window.__aurionAnalytics = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', MEASUREMENT_ID);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+    document.head.appendChild(script);
+  };
+
   const escolha = ler();
-  if (escolha?.analytics === true) carregarClarity();
-  else if (!escolha) mostrar();
+  if (escolha?.analytics === true) {
+    carregarClarity();
+    carregarGoogle();
+  } else if (!escolha) mostrar();
 
   accept?.addEventListener('click', () => {
     salvar(true);
     carregarClarity();
+    carregarGoogle();
     ocultar();
   });
 

@@ -40,10 +40,11 @@ import { site } from '../data/site';
           <li>O que você quer resolver (texto livre, opcional)</li>
         </ul>
         <p>
-          Se você aceitar no aviso, o Microsoft Clarity registra como o site é usado: páginas visitadas, cliques,
-          movimentos do mouse, rolagem, dispositivo, navegador, origem da visita, mapa de calor e gravação da sessão. O
-          texto digitado no formulário não aparece nessa gravação. Sem o aceite, o Clarity não é carregado. Essa
-          medição não grava cookie. Sobre o aviso, veja a seção 6.
+          Se você aceitar no aviso, duas medições entram. O Google Analytics 4 registra páginas acessadas, origem
+          aproximada, dispositivo e navegador, e grava um cookie de medição. O Microsoft Clarity registra páginas
+          visitadas, cliques, movimentos do mouse, rolagem, dispositivo, navegador, origem da visita, mapa de calor e
+          gravação da sessão, sem cookie de medição. O texto digitado no formulário não aparece nessa gravação. Sem o
+          aceite, nenhum dos dois é carregado. Sobre o aviso, veja a seção 6.
         </p>
       </div>
 
@@ -80,8 +81,13 @@ import { site } from '../data/site';
             formulário em servidor (serverless function) sem armazenar os dados além do tempo de execução.
           </li>
           <li>
+            <strong class="text-fg">Google Analytics 4 (Google LLC)</strong> — recebe dados de navegação somente
+            depois do aceite, com um cookie de medição. O tratamento ocorre em servidores do Google, inclusive fora do
+            Brasil.
+          </li>
+          <li>
             <strong class="text-fg">Microsoft Clarity</strong> — recebe os dados de uso descritos na seção 2, somente
-            depois do aceite. O tratamento ocorre em servidores da Microsoft. A{' '}
+            depois do aceite e sem cookie de medição. O tratamento ocorre em servidores da Microsoft. A{' '}
             <a href="https://privacy.microsoft.com/pt-br/privacystatement" class="text-gold hover:underline" target="_blank" rel="noopener noreferrer">política de privacidade da Microsoft</a>{' '}
             descreve esse tratamento.
           </li>
@@ -104,20 +110,21 @@ import { site } from '../data/site';
         </p>
         <p>
           A preferência do aviso fica no navegador, no armazenamento local, até você limpar esse armazenamento ou mudar
-          a escolha pelo link "Cookies" no rodapé. Se você recusar depois de ter aceitado, o Clarity não é carregado
-          nas visitas seguintes. Os dados já enviados permanecem na Microsoft pelo prazo do próprio Clarity.
+          a escolha pelo link "Cookies" no rodapé. Se você recusar depois de ter aceitado, o Google Analytics e o
+          Clarity não são carregados nas visitas seguintes. Os dados já enviados permanecem no Google e na Microsoft
+          pelo prazo de cada ferramenta.
         </p>
       </div>
 
       <div id="cookies" class="grid scroll-mt-24 gap-3">
         <h2 class="text-base font-semibold text-fg">6. Cookies</h2>
         <p>
-          Não utilizamos cookies de medição, publicidade, remarketing nem redes sociais embutidas. O Microsoft Clarity
-          roda sem cookie de medição.
+          Não utilizamos cookies de publicidade, remarketing nem redes sociais embutidas. O Google Analytics grava um
+          cookie de medição somente depois do aceite. O Microsoft Clarity roda sem cookie de medição.
         </p>
         <p>
-          A medição com o Microsoft Clarity (mapa de calor e gravação de sessão) só é ativada se você clicar em Aceitar.
-          Recusar deixa a visita sem esse recurso.
+          As duas medições só são ativadas se você clicar em Aceitar. Recusar deixa a visita sem Google Analytics e sem
+          Clarity.
         </p>
         <ul class="list-disc pl-5 grid gap-1 marker:text-gold">
           <li>
@@ -128,6 +135,10 @@ import { site } from '../data/site';
             <strong class="text-fg">Cookies técnicos da hospedagem</strong> — a plataforma que serve o site (Vercel)
             pode definir cookies estritamente necessários à segurança e à entrega da página. A Aurion não usa esses
             cookies para medir audiência.
+          </li>
+          <li>
+            <strong class="text-fg">Google Analytics</strong> — cookie de medição, como <span class="text-fg">_ga</span>,
+            gravado somente depois do aceite, para distinguir visitas e páginas vistas.
           </li>
         </ul>
         <p>
