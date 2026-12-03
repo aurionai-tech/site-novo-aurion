@@ -1,5 +1,9 @@
 ---
-const STORAGE_KEY = 'aurion-cookie-notice';
+import { CLARITY_PROJECT_ID } from 'astro:env/client';
+
+const STORAGE_KEY = 'aurion-cookie-consent';
+const CONSENT_VERSION = 4;
+const projectId = /^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ? CLARITY_PROJECT_ID : '';
 ---
 
 <aside
@@ -14,18 +18,22 @@ const STORAGE_KEY = 'aurion-cookie-notice';
     <div class="min-w-0">
       <p id="cookie-banner-title" class="eyebrow">Cookies e privacidade</p>
       <p id="cookie-banner-desc" class="mt-2 text-sm leading-relaxed text-muted">
-        Este site não usa cookies de rastreamento nem ferramentas de analytics. Guardamos apenas a sua preferência
-        sobre este aviso, para não exibi-lo de novo.{' '}
+        Não usamos cookies. Usamos o Microsoft Clarity para ver visitas, cliques, mapa de calor e gravação de sessão. O
+        que você digita no formulário não entra na gravação. A medição só começa se você aceitar.{' '}
         <a href="/privacidade#cookies" class="text-gold underline-offset-2 hover:underline">Saiba mais</a>
       </p>
     </div>
-    <button type="button" class="btn-primary shrink-0" data-cookie-accept>Entendi</button>
+    <div class="flex shrink-0 flex-wrap gap-2">
+      <button type="button" class="btn-secondary" data-cookie-reject>Recusar</button>
+      <button type="button" class="btn-primary" data-cookie-accept>Aceitar</button>
+    </div>
   </div>
 </aside>
 
-<script define:vars={{ STORAGE_KEY }}>
+<script define:vars={{ STORAGE_KEY, CONSENT_VERSION, projectId }}>
   const banner = document.querySelector('[data-cookie-banner]');
   const accept = document.querySelector('[data-cookie-accept]');
+  const reject = document.querySelector('[data-cookie-reject]');
 
   const mostrar = () => {
     if (!banner) return;
@@ -39,39 +47,80 @@ const STORAGE_KEY = 'aurion-cookie-notice';
     delete document.documentElement.dataset.cookieBanner;
   };
 
-  const salvar = () => {
+  const ler = () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, at: new Date().toISOString() }));
+      const bruto = localStorage.getItem(STORAGE_KEY);
+      if (!bruto) return null;
+      const dado = JSON.parse(bruto);
+      if (dado && dado.v === CONSENT_VERSION && (dado.analytics === true || dado.analytics === false)) return dado;
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
+  const salvar = (analytics) => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ v: CONSENT_VERSION, analytics, at: new Date().toISOString() }),
+      );
     } catch {
       /* modo privado / storage bloqueado */
     }
   };
 
-  const jaAceitou = () => {
-    try {
-      return Boolean(localStorage.getItem(STORAGE_KEY));
-    } catch {
-      return false;
-    }
+  const semCookie = () => {
+    if (typeof window.clarity !== 'function') return;
+    window.clarity('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: 'denied',
+    });
   };
 
-  if (!jaAceitou()) mostrar();
+  const carregarClarity = () => {
+    if (!projectId) return;
+    if (!window.__aurionClarity) {
+      window.__aurionClarity = true;
+      (function (c, l, a, r, i) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        c[a]('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+        const script = l.createElement(r);
+        script.async = true;
+        script.src = 'https://www.clarity.ms/tag/' + i;
+        const first = l.getElementsByTagName(r)[0];
+        if (first && first.parentNode) first.parentNode.insertBefore(script, first);
+      })(window, document, 'clarity', 'script', projectId);
+    }
+    semCookie();
+  };
+
+  const escolha = ler();
+  if (escolha?.analytics === true) carregarClarity();
+  else if (!escolha) mostrar();
 
   accept?.addEventListener('click', () => {
-    salvar();
+    salvar(true);
+    carregarClarity();
+    ocultar();
+  });
+
+  reject?.addEventListener('click', () => {
+    salvar(false);
+    if (typeof window.clarity === 'function') window.clarity('consent', false);
+    semCookie();
     ocultar();
   });
 
   document.querySelectorAll('[data-cookie-open]').forEach((el) => {
     el.addEventListener('click', (event) => {
       event.preventDefault();
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        /* ignore */
-      }
       mostrar();
-      banner?.querySelector('button')?.focus();
+      accept?.focus();
     });
   });
 </script>

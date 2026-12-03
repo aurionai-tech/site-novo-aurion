@@ -31,6 +31,8 @@ export default defineConfig({
       CONTACT_MAIL_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Origens extras aceitas pelo /api/contact, separadas por vírgula (ex.: domínio www e domínio de preview).
       CONTACT_ALLOWED_ORIGINS: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // ID público do projeto em https://clarity.microsoft.com. O script só carrega depois do aceite.
+      CLARITY_PROJECT_ID: envField.string({ context: 'client', access: 'public', optional: true, default: 'znayhno0yi' }),
     },
   },
 

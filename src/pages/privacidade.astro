@@ -11,7 +11,7 @@ import { site } from '../data/site';
     <div class="container-site max-w-3xl py-24 grid gap-10 text-sm leading-relaxed text-muted">
 
       <div>
-        <p class="text-xs text-sand">Última atualização: novembro de 2026</p>
+        <p class="text-xs text-sand">Última atualização: dezembro de 2026</p>
       </div>
 
       <div class="grid gap-3">
@@ -40,20 +40,29 @@ import { site } from '../data/site';
           <li>O que você quer resolver (texto livre, opcional)</li>
         </ul>
         <p>
-          O site não usa cookies de rastreamento, pixels de terceiros nem ferramentas de analytics. Sobre cookies,
-          veja a seção 6.
+          Se você aceitar no aviso, o Microsoft Clarity registra como o site é usado: páginas visitadas, cliques,
+          movimentos do mouse, rolagem, dispositivo, navegador, origem da visita, mapa de calor e gravação da sessão. O
+          texto digitado no formulário não aparece nessa gravação. Sem o aceite, o Clarity não é carregado. Essa
+          medição não grava cookie. Sobre o aviso, veja a seção 6.
         </p>
       </div>
 
       <div class="grid gap-3">
         <h2 class="text-base font-semibold text-fg">3. Para que usamos os dados</h2>
         <p>
-          Os dados coletados têm uma única finalidade: entrar em contato para agendar a conversa de diagnóstico
+          Os dados do formulário têm uma finalidade: entrar em contato para agendar a conversa de diagnóstico
           solicitada pelo próprio titular.
         </p>
         <p>
-          A base legal é o <strong class="text-fg">consentimento</strong> (art. 7.º, I, da LGPD), manifestado pela
-          marcação do campo obrigatório no formulário. O consentimento é registrado com data e hora no e-mail recebido.
+          A base legal do formulário é o <strong class="text-fg">consentimento</strong> (art. 7.º, I, da LGPD),
+          manifestado pela marcação do campo obrigatório. O consentimento é registrado com data e hora no e-mail
+          recebido.
+        </p>
+        <p>
+          A medição de audiência, quando aceita, serve para entender como o site é usado — inclusive por mapa de calor
+          e gravação de sessão — e melhorar o conteúdo e a navegação. A base legal também é o consentimento,
+          registrado no navegador ao clicar em Aceitar no aviso. Você pode retirar esse consentimento pelo
+          link Cookies no rodapé.
         </p>
       </div>
 
@@ -70,9 +79,15 @@ import { site } from '../data/site';
             <strong class="text-fg">Vercel</strong> — plataforma que hospeda este site. Processa a requisição do
             formulário em servidor (serverless function) sem armazenar os dados além do tempo de execução.
           </li>
+          <li>
+            <strong class="text-fg">Microsoft Clarity</strong> — recebe os dados de uso descritos na seção 2, somente
+            depois do aceite. O tratamento ocorre em servidores da Microsoft. A{' '}
+            <a href="https://privacy.microsoft.com/pt-br/privacystatement" class="text-gold hover:underline" target="_blank" rel="noopener noreferrer">política de privacidade da Microsoft</a>{' '}
+            descreve esse tratamento.
+          </li>
         </ul>
         <p>
-          Ambos os serviços operam sob contratos com cláusulas de proteção de dados compatíveis com a LGPD e o GDPR.
+          Esses serviços operam sob contratos com cláusulas de proteção de dados compatíveis com a LGPD e o GDPR.
         </p>
       </div>
 
@@ -87,29 +102,38 @@ import { site } from '../data/site';
           Caso não haja continuidade após o diagnóstico, os dados são eliminados em até 12 (doze) meses a partir do
           último contato, salvo obrigação legal de retenção.
         </p>
+        <p>
+          A preferência do aviso fica no navegador, no armazenamento local, até você limpar esse armazenamento ou mudar
+          a escolha pelo link "Cookies" no rodapé. Se você recusar depois de ter aceitado, o Clarity não é carregado
+          nas visitas seguintes. Os dados já enviados permanecem na Microsoft pelo prazo do próprio Clarity.
+        </p>
       </div>
 
       <div id="cookies" class="grid scroll-mt-24 gap-3">
         <h2 class="text-base font-semibold text-fg">6. Cookies</h2>
         <p>
-          Não utilizamos cookies de publicidade, remarketing, redes sociais embutidas nem ferramentas de medição de
-          audiência (analytics).
+          Não utilizamos cookies de medição, publicidade, remarketing nem redes sociais embutidas. O Microsoft Clarity
+          roda sem cookie de medição.
         </p>
-        <p>Podem existir apenas recursos estritamente necessários ao funcionamento e à transparência do site:</p>
+        <p>
+          A medição com o Microsoft Clarity (mapa de calor e gravação de sessão) só é ativada se você clicar em Aceitar.
+          Recusar deixa a visita sem esse recurso.
+        </p>
         <ul class="list-disc pl-5 grid gap-1 marker:text-gold">
           <li>
-            <strong class="text-fg">Preferência do aviso de cookies</strong> — registrada no navegador
-            (localStorage) quando você confirma o aviso, para que ele não reapareça a cada visita.
+            <strong class="text-fg">Preferência do aviso</strong> — registrada no armazenamento local do navegador
+            (localStorage), não em cookie, quando você aceita ou recusa, para que o aviso não reapareça a cada visita.
           </li>
           <li>
             <strong class="text-fg">Cookies técnicos da hospedagem</strong> — a plataforma que serve o site (Vercel)
-            pode definir cookies estritamente necessários à segurança e à entrega da página.
+            pode definir cookies estritamente necessários à segurança e à entrega da página. A Aurion não usa esses
+            cookies para medir audiência.
           </li>
         </ul>
         <p>
-          Esses usos se enquadram como necessários à operação do site e à comunicação transparente com o visitante.
-          Você pode limpar o armazenamento do navegador a qualquer momento ou reabrir o aviso pelo link "Cookies" no
-          rodapé.
+          A preferência do aviso e os cookies técnicos da hospedagem se enquadram como necessários à operação do site e
+          à comunicação transparente com o visitante. Você pode recusar, aceitar de novo ou mudar a escolha pelo link
+          "Cookies" no rodapé.
         </p>
       </div>
 
