@@ -12,6 +12,10 @@ export const site = {
     'A Aurion é uma software house que faz análise de negócio, engenharia de software, inteligência de dados e automação a partir dos processos de cada cliente.',
   email: 'contato@aurionai.com.br',
   whatsapp: '5535991674020',
+  whatsappMensagem: 'Olá. Vim pelo site e quero o diagnóstico gratuito, sem compromisso.',
+  whatsappHref:
+    'https://wa.me/5535991674020?text=' +
+    encodeURIComponent('Olá. Vim pelo site e quero o diagnóstico gratuito, sem compromisso.'),
   linkedin: 'https://www.linkedin.com/company/labs-aurion/',
   instagram: 'https://www.instagram.com/labs.aurion/',
   // Sede conforme o CNPJ (Receita Federal). O telefone do cadastro é do contador e não entra no site.
@@ -23,6 +27,9 @@ export const site = {
     cep: '37200-154',
     pais: 'BR',
   },
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent('Praça Doutor Augusto Silva, 602, Centro, Lavras - MG, 37200-154'),
   // Sede em Lavras; atendimento remoto em todo o país.
   areaAtendimento: 'Brasil',
   // Encarregado de dados (DPO). Aparece em Segurança e na política de privacidade.

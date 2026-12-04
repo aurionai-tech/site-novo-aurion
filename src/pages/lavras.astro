@@ -40,15 +40,17 @@ import { servicos, site } from '../data/site';
         <p class="eyebrow">Sede</p>
         <p class="mt-4 text-base text-fg">{site.razaoSocial}</p>
         <address class="mt-3 text-muted not-italic">
-          {site.endereco.logradouro}<br />
-          {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}<br />
-          CEP {site.endereco.cep}
+          <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" class="hover:text-gold">
+            {site.endereco.logradouro}<br />
+            {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}<br />
+            CEP {site.endereco.cep}
+          </a>
         </address>
         <p class="mt-4 text-muted">Atendimento em todo o {site.areaAtendimento}</p>
         <p class="mt-4 text-muted">CNPJ {site.cnpj}</p>
         <div class="mt-6 grid gap-2">
           <a href={`mailto:${site.email}`} class="text-gold hover:underline">{site.email}</a>
-          <a href={`https://wa.me/${site.whatsapp}`} class="text-gold hover:underline">WhatsApp (35) 99167-4020</a>
+          <a href={site.whatsappHref} class="text-gold hover:underline">WhatsApp (35) 99167-4020</a>
         </div>
       </aside>
     </div>

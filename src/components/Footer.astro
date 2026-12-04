@@ -23,13 +23,13 @@ const ano = new Date().getFullYear();
 
     <div class="grid content-start justify-items-center gap-3 text-sm md:justify-items-start">
       <p class="eyebrow mb-1">Contato</p>
-      <a href="/lavras" class="text-muted hover:text-gold">
+      <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-gold">
         {site.endereco.logradouro}<br />
         {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}
       </a>
       <p class="text-muted">Atendimento em todo o {site.areaAtendimento}</p>
       <a href={`mailto:${site.email}`} class="text-muted hover:text-gold">{site.email}</a>
-      <a href={`https://wa.me/${site.whatsapp}`} class="text-muted hover:text-gold">WhatsApp</a>
+      <a href={site.whatsappHref} class="text-muted hover:text-gold">WhatsApp</a>
       <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-gold">LinkedIn</a>
       <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-gold">Instagram</a>
     </div>

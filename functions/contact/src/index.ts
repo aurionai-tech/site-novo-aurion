@@ -60,9 +60,13 @@ app.http('contact', {
     const telefone = field(data, 'telefone');
     const contexto = field(data, 'contexto') || field(data, 'processo');
 
+    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+
     if (!nome) return fail(400, 'Informe o seu nome.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return fail(400, 'Informe um e-mail válido.');
-    if (telefone && !telefoneBrasileiroValido(telefone)) return fail(400, MENSAGEM_TELEFONE_INVALIDO);
+    if (!telefone) return fail(400, 'Informe o WhatsApp.');
+    if (!telefoneBrasileiroValido(telefone)) return fail(400, MENSAGEM_TELEFONE_INVALIDO);
+    if (!contexto) return fail(400, 'Escreva uma frase sobre o que você quer resolver.');
+    if (email && !emailValido) return fail(400, 'Informe um e-mail válido.');
     if (data.lgpd !== true) return fail(400, 'É preciso concordar com a política de privacidade.');
 
     const tenantId = process.env.MICROSOFT_TENANT_ID;
@@ -81,7 +85,7 @@ app.http('contact', {
       '',
       `Nome: ${nome}`,
       `Empresa: ${field(data, 'empresa') || 'não informado'}`,
-      `E-mail: ${email}`,
+      `E-mail: ${email || 'não informado'}`,
       `Telefone / WhatsApp: ${telefone || 'não informado'}`,
       `Ramo de atuação: ${field(data, 'segmento') || 'não informado'}`,
       `Origem: ${field(data, 'origem') || 'site'}`,
@@ -95,7 +99,13 @@ app.http('contact', {
     try {
       await sendGraphMail(
         { tenantId, clientId, clientSecret },
-        { from: mailFrom, to: mailTo, subject: `[Site Aurion] Mensagem de ${nome}`, text, replyTo: { address: email, name: nome } },
+        {
+          from: mailFrom,
+          to: mailTo,
+          subject: `[Site Aurion] Mensagem de ${nome}`,
+          text,
+          ...(emailValido ? { replyTo: { address: email, name: nome } } : {}),
+        },
       );
     } catch (error) {
       context.error('[contato] Falha ao enviar pela Microsoft Graph:', error);

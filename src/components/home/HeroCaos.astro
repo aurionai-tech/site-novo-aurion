@@ -35,12 +35,20 @@ const fases = [
         </span>
       </h1>
       <p class="hero-lead fade-up mt-5 max-w-md leading-relaxed text-muted sm:mt-8 md:text-lg" style="--d:0.8s">
-        A Aurion começa entendendo como a sua operação funciona no dia a dia. Só depois partimos para software, dados e
-        automação.
+        A Aurion começa entendendo como a sua operação funciona no dia a dia. O diagnóstico é gratuito e sem
+        compromisso.
       </p>
       <div class="fade-up mt-7 flex flex-wrap gap-3 sm:mt-10 sm:gap-4" style="--d:1s">
         <a href="/contato" class="btn-primary">Agendar diagnóstico</a>
-        <a href="/como-trabalhamos" class="btn-secondary hidden sm:inline-flex">Como trabalhamos</a>
+        <a
+          href={site.whatsappHref}
+          class="btn-secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a href="/como-trabalhamos" class="btn-secondary hero-metodo hidden sm:inline-flex">Como trabalhamos</a>
       </div>
     </div>
 
@@ -177,7 +185,7 @@ const fases = [
       padding-inline: 1rem;
     }
 
-    .hero-copy .btn-secondary {
+    .hero-copy .hero-metodo {
       display: none;
     }
 
@@ -224,19 +232,18 @@ const fases = [
 
   @media (prefers-reduced-motion: no-preference) {
     :global(html.js) .hero-caos {
-      height: 300vh;
+      height: 125vh;
     }
 
-    /* No celular a seção é um pouco mais curta que no desktop, mas ainda dá tempo da constelação. */
     @media (max-width: 63.99rem) {
       :global(html.js) .hero-caos {
-        height: 260vh;
+        height: 108vh;
       }
     }
 
     @media (max-width: 63.99rem) and (max-height: 500px) and (orientation: landscape) {
       :global(html.js) .hero-caos {
-        height: 220vh;
+        height: 105vh;
       }
     }
   }

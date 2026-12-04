@@ -29,10 +29,10 @@ const heroPorOrigem = isLab
       }
     : {
         title: 'Agendar diagnóstico',
-        description: 'Conte como a sua operação funciona hoje. A primeira conversa com a Aurion é um diagnóstico.',
-        eyebrow: 'Agendar diagnóstico',
-        heroTitle: 'Comece contando como funciona hoje',
-        heroIntro: 'Não precisa ter a solução pronta. Quanto mais detalhes você der, mais útil será a primeira conversa.',
+        description: 'O diagnóstico é gratuito e sem compromisso. Nome, WhatsApp e uma frase. Retornamos em até 2 dias úteis.',
+        eyebrow: 'Diagnóstico gratuito',
+        heroTitle: 'Diagnóstico gratuito, sem compromisso',
+        heroIntro: 'Deixe seu nome, WhatsApp e uma frase. Guilherme Resende, sócio, retorna em até 2 dias úteis para marcar a conversa.',
       };
 ---
 
@@ -54,7 +54,7 @@ const heroPorOrigem = isLab
         <p class="eyebrow">Recebido</p>
         <h2 class="mt-4 text-2xl font-light tracking-tight">Obrigado. Vamos ler com atenção.</h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          Entraremos em contato pelo e-mail informado para marcar a conversa de diagnóstico.
+          Guilherme Resende retorna em até 2 dias úteis pelo WhatsApp informado para marcar a conversa.
         </p>
         <a href="/" class="btn-secondary mt-8 w-fit">Voltar ao início</a>
       </div>
@@ -68,48 +68,52 @@ const heroPorOrigem = isLab
         </div>
         <input type="hidden" name="origem" value="" id="campo-origem" />
 
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="grid gap-6">
           <label class={labelClass}>
             Nome
             <input name="nome" required autocomplete="name" class={inputClass} />
           </label>
           <label class={labelClass}>
-            Empresa
-            <input name="empresa" autocomplete="organization" class={inputClass} />
-          </label>
-          <label class={labelClass}>
-            E-mail
-            <input name="email" type="email" required autocomplete="email" class={inputClass} />
-          </label>
-          <label class={labelClass}>
-            Telefone / WhatsApp
+            WhatsApp
             <input
               name="telefone"
               type="tel"
               inputmode="tel"
               autocomplete="tel"
+              required
               placeholder="(35) 99999-9999"
               class={inputClass}
             />
           </label>
-          <label id="label-segmento" class:list={[labelClass, 'sm:col-span-2']}>
-            Ramo de atuação
-            <input
-              id="input-segmento"
-              name="segmento"
-              placeholder="Indústria, distribuição, contabilidade..."
-              class={inputClass}
-            />
+          <label class={labelClass}>
+            E-mail (opcional)
+            <input id="input-email" name="email" type="email" autocomplete="email" class={inputClass} />
           </label>
-          <label id="label-contexto" class:list={[labelClass, 'sm:col-span-2']}>
-            O que você quer resolver?
+          <label id="label-contexto" class={labelClass}>
+            Em uma frase
             <textarea
               id="textarea-contexto"
               name="contexto"
-              rows="4"
-              placeholder="Descreva o problema ou o que está te travando — pode ser informal."
+              required
+              rows="3"
+              placeholder="O que está travando hoje — pode ser informal."
               class={inputClass}></textarea>
           </label>
+          <div id="campos-extra" hidden class="grid gap-6 sm:grid-cols-2">
+            <label class={labelClass}>
+              Empresa
+              <input name="empresa" autocomplete="organization" class={inputClass} />
+            </label>
+            <label id="label-segmento" class:list={[labelClass, 'sm:col-span-2']}>
+              Ramo de atuação
+              <input
+                id="input-segmento"
+                name="segmento"
+                placeholder="Indústria, distribuição, contabilidade..."
+                class={inputClass}
+              />
+            </label>
+          </div>
         </div>
 
         <label class="flex items-start gap-3 text-sm text-muted">
@@ -132,13 +136,13 @@ const heroPorOrigem = isLab
         <h2 class="eyebrow">O que acontece depois</h2>
         <ol id="lista-depois" class="mt-4 grid gap-3 text-sm text-muted">
           <li>1. Lemos com atenção o que você descreveu.</li>
-          <li>2. Marcamos uma conversa para entender cada etapa em detalhe.</li>
+          <li>2. Em até 2 dias úteis, marcamos uma conversa para entender cada etapa em detalhe.</li>
           <li>3. Você recebe uma visão clara do problema e dos próximos passos.</li>
         </ol>
 
         <h2 class="eyebrow mt-10">Sede</h2>
         <address class="mt-3 text-sm text-muted not-italic">
-          <a href="/lavras" class="hover:text-gold">
+          <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" class="hover:text-gold">
             {site.endereco.logradouro}<br />
             {site.endereco.bairro}, {site.endereco.cidade} — {site.endereco.estado}<br />
             CEP {site.endereco.cep}
@@ -148,7 +152,7 @@ const heroPorOrigem = isLab
         <h2 class="eyebrow mt-10">Prefere outro canal?</h2>
         <div class="mt-3 grid gap-2 text-sm">
           <a href={`mailto:${site.email}`} class="text-gold hover:underline">{site.email}</a>
-          <a href={`https://wa.me/${site.whatsapp}`} class="text-gold hover:underline">WhatsApp</a>
+          <a href={site.whatsappHref} class="text-gold hover:underline">WhatsApp</a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">LinkedIn</a>
           <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">Instagram</a>
         </div>
@@ -177,7 +181,7 @@ const heroPorOrigem = isLab
         botao: 'Enviar proposta',
         depois: [
           'Lemos com atenção o que você descreveu sobre o projeto.',
-          'Marcamos uma conversa para entender a ideia, os usuários e o que precisa ser construído.',
+          'Em até 2 dias úteis, marcamos uma conversa para entender a ideia, os usuários e o que precisa ser construído.',
           'Você recebe uma direção clara sobre escopo, tecnologia e próximos passos.',
         ],
       },
@@ -193,7 +197,7 @@ const heroPorOrigem = isLab
         botao: 'Enviar proposta',
         depois: [
           'Lemos com atenção o que você descreveu sobre o ambiente e a infraestrutura.',
-          'Marcamos uma conversa para entender riscos, hospedagem e segurança em detalhe.',
+          'Em até 2 dias úteis, marcamos uma conversa para entender riscos, hospedagem e segurança em detalhe.',
           'Você recebe uma direção clara sobre infraestrutura, custos e próximos passos.',
         ],
       },
@@ -213,9 +217,11 @@ const heroPorOrigem = isLab
         if (introEl) introEl.textContent = textos.intro;
       }
 
-      // Campo origem
       const campoOrigem = document.querySelector<HTMLInputElement>('#campo-origem');
       if (campoOrigem) campoOrigem.value = origem ?? '';
+
+      const extras = document.querySelector<HTMLElement>('#campos-extra');
+      if (extras) extras.hidden = false;
 
       // Segmento
       const labelSegmento = document.querySelector<HTMLLabelElement>('#label-segmento');

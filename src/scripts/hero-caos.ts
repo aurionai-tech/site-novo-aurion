@@ -10,13 +10,10 @@ const PATH_OURO = new Path2D(D_OURO);
 const SIMBOLO = { x: 114, y: 109, w: 489, h: 464 };
 const MARGEM_CAMADA = 60;
 
-// A animação inteira leva no mínimo ~3,7 s, por mais rápido que a página seja rolada.
-const VELOCIDADE_MAX = 0.27;
-const VELOCIDADE_MIN = 0.08;
-const SUAVIZACAO = 8;
-// Quanto a rolagem pode ficar à frente da animação antes de ser segurada. Junto com a SUAVIZACAO, limita a
-// velocidade real a ~FOLGA_ROLAGEM × SUAVIZACAO por segundo, que precisa ficar acima de VELOCIDADE_MAX.
-const FOLGA_ROLAGEM = 0.15;
+// A abertura acompanha a rolagem. A seção é curta de propósito, então a cena alcança o dedo rápido.
+const VELOCIDADE_MAX = 2.4;
+const VELOCIDADE_MIN = 0.4;
+const SUAVIZACAO = 14;
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export const smooth = (v: number) => v * v * (3 - 2 * v);
@@ -304,21 +301,7 @@ export function initHeroCaos(section: HTMLElement, criarCena: CriarCena) {
   });
   progress = target = trigger.progress;
 
-  // Se a rolagem passou da animação, segura a página até ela alcançar (só no desktop com Lenis).
-  const segurarRolagem = () => {
-    // Perto do fim a rolagem já fica livre; o restante da animação termina enquanto a página desce.
-    if (progress >= 0.95) return;
-    const permitido = trigger.start + Math.min(progress + FOLGA_ROLAGEM, 1) * (trigger.end - trigger.start);
-    const lenis = getLenis();
-    if (lenis) {
-      if (lenis.targetScroll > permitido + 1) lenis.scrollTo(permitido, { lerp: 0.2 });
-    } else if (window.scrollY > permitido + 1) {
-      window.scrollTo(0, permitido);
-    }
-  };
-
-  // Barra lateral, teclado e toque: a pessoa controla a posição diretamente.
-  // Nessas situações a rolagem não é segurada (brigaria com o dedo/arraste) e a animação acompanha rápido.
+  // A rolagem não é segurada. Toque, teclado e arraste da barra acompanham a cena na hora.
   const rolagemLivre = () => touchUi || getLenis()?.isScrolling === 'native';
   window.addEventListener('pointerdown', (event) => {
     // Clique na barra lateral: interrompe qualquer puxão em andamento para o Lenis aceitar o arraste.
@@ -341,7 +324,6 @@ export function initHeroCaos(section: HTMLElement, criarCena: CriarCena) {
       const minimo = Math.min(Math.abs(diff), VELOCIDADE_MIN * dt);
       const passo = Math.max(Math.abs(diff) * (1 - Math.exp(-dt * SUAVIZACAO)), minimo);
       progress += Math.sign(diff) * Math.min(limite, passo);
-      segurarRolagem();
     }
 
     atualizarFase();
