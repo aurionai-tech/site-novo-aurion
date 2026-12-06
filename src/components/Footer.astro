@@ -40,7 +40,10 @@ const ano = new Date().getFullYear();
       class="container-site flex flex-col items-center gap-2 pt-6 text-center text-xs text-muted md:flex-row md:items-start md:justify-between md:text-left"
       style="padding-bottom: calc(var(--dock-clearance) + 1rem)"
     >
-      <p>© {ano} {site.nome}. Todos os direitos reservados.</p>
+      <div class="grid gap-1">
+        <p>© {ano} {site.nome}. Todos os direitos reservados.</p>
+        <p>{site.razaoSocial} · CNPJ {site.cnpj}</p>
+      </div>
       <p class="tracking-[0.3em] uppercase">{site.assinatura}</p>
     </div>
   </div>
