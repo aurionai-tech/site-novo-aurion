@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Dock from '../components/Dock.astro';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import ChatWidget from '../components/ChatWidget.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
 import { site } from '../data/site';
@@ -57,7 +57,8 @@ const ogImage = new URL('/og-image.png', Astro.site);
     </main>
     <Footer />
     <Dock />
-    <WhatsAppFloat />
+    <!-- O chat é o único botão flutuante; o WhatsApp fica dentro dele (handoff para uma pessoa). -->
+    <ChatWidget />
     <CookieConsent />
 
     <script>

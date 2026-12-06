@@ -1,5 +1,4 @@
 import {
-  CONTACT_ALLOWED_ORIGINS,
   CONTACT_MAIL_FROM,
   CONTACT_MAIL_TO,
   MICROSOFT_CLIENT_ID,
@@ -8,11 +7,12 @@ import {
 } from 'astro:env/server';
 import { sendGraphMail } from './microsoft-graph-mail';
 import { MENSAGEM_TELEFONE_INVALIDO, telefoneBrasileiroValido } from './phone';
+import { createRateLimiter, isAllowedOrigin } from './request-guard';
 
 const FALLBACK_MAILBOX = 'contato@aurionai.com.br';
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FIELD_LENGTH = 5000;
+
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export interface ContactResult {
   status: number;
@@ -27,27 +27,7 @@ interface ContactRequest {
   ip?: string;
 }
 
-// Memória por instância: na Vercel cada instância conta separado, então o limite é aproximado.
-const attempts = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (attempts.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) {
-    attempts.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  attempts.set(ip, recent);
-  return false;
-}
-
-function isAllowedOrigin(origin: string | null, requestOrigin: string, siteOrigin?: string): boolean {
-  if (!origin) return false;
-  const allowed = new Set([requestOrigin, siteOrigin]);
-  for (const extra of CONTACT_ALLOWED_ORIGINS?.split(',') ?? []) allowed.add(extra.trim());
-  return allowed.has(origin);
-}
+const isRateLimited = createRateLimiter(5, 15 * 60 * 1000);
 
 function field(data: Record<string, unknown>, key: string): string {
   const value = data[key];
@@ -76,7 +56,9 @@ export async function handleContactSubmission({
   const telefone = field(data, 'telefone');
   const contexto = field(data, 'contexto') || field(data, 'processo');
 
-  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+  const emailValido = EMAIL_REGEX.test(email) && email.length <= 254;
+  const origem = field(data, 'origem') || 'site';
+  const horario = field(data, 'horario').slice(0, 200);
 
   if (!nome) return fail(400, 'Informe o seu nome.');
   if (!telefone) return fail(400, 'Informe o WhatsApp.');
@@ -89,15 +71,20 @@ export async function handleContactSubmission({
     return fail(503, 'Envio de e-mail indisponível no momento.');
   }
 
+  const pedidoPeloChat = origem === 'chat';
+
   const text = [
-    'Pedido de diagnóstico enviado pelo site.',
+    pedidoPeloChat
+      ? 'Pedido de conversa feito pelo assistente de IA do site. Confirme o horário com a pessoa pelo WhatsApp.'
+      : 'Pedido de diagnóstico enviado pelo site.',
     '',
     `Nome: ${nome}`,
     `Empresa: ${field(data, 'empresa') || 'não informado'}`,
     `E-mail: ${email || 'não informado'}`,
     `Telefone / WhatsApp: ${telefone || 'não informado'}`,
+    ...(pedidoPeloChat ? [`Preferência de horário: ${horario || 'não informada'}`] : []),
     `Ramo de atuação: ${field(data, 'segmento') || 'não informado'}`,
-    `Origem: ${field(data, 'origem') || 'site'}`,
+    `Origem: ${origem}`,
     '',
     'O que você quer resolver:',
     contexto || 'não informado',
@@ -111,7 +98,7 @@ export async function handleContactSubmission({
       {
         from: CONTACT_MAIL_FROM || FALLBACK_MAILBOX,
         to: (CONTACT_MAIL_TO || FALLBACK_MAILBOX).split(',').map((a) => a.trim()).filter(Boolean),
-        subject: `[Site Aurion] Mensagem de ${nome}`,
+        subject: pedidoPeloChat ? `[Site Aurion] Agendamento pelo chat: ${nome}` : `[Site Aurion] Mensagem de ${nome}`,
         text,
         ...(emailValido ? { replyTo: { address: email, name: nome } } : {}),
       },
