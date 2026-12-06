@@ -1,0 +1,1144 @@
+---
+import { site } from '../data/site';
+
+// No /contato o formulário é o protagonista: o chat começa minimizado.
+const iniciarMinimizado = Astro.url.pathname.replace(/\/$/, '') === '/contato';
+
+const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês fazem?', 'Quero agendar uma conversa'];
+---
+
+<div
+  class="chat"
+  data-chat
+  data-clarity-mask="true"
+  data-iniciar-minimizado={iniciarMinimizado ? 'true' : 'false'}
+  data-whatsapp={site.whatsappHref}
+>
+  <button type="button" class="chat-pilula" data-chat-abrir aria-haspopup="dialog" aria-controls="chat-painel">
+    <svg viewBox="455 112 235 225" class="chat-marca" aria-hidden="true">
+      <path d="M513.11,327.67l-40.75-.11c-3.66,0-7.1-3.42-7.1-7.16v-191.82c0-3.66,3.49-7.11,7.12-7.12l41.66-.04c4.39,0,7.35,3.95,7.35,8.1v190.97c-.57,4.33-3.84,7.19-8.28,7.18Z"></path>
+      <path d="M676.12,288.53l-20.31,38.04c-.45.84-1.41,1.29-2.14,1.39-.85.12-2.14-.13-2.64-.97l-12.86-21.51-17.56-29.48-43.85-73.85-36.41-62.47-8.22-14.2c-.48-.82-.14-2.16.29-2.81.46-.7,1.34-1.29,2.42-1.29l52.64-.02c2.77,0,4.31,1.23,5.67,3.49l55.56,92.9,18.84,31.74,14.01,23.67c.74,1.25.91,3.27.25,4.52l-5.7,10.86Z"></path>
+    </svg>
+    <span class="chat-pilula-texto">Pergunte à Aurion…</span>
+    <span class="chat-pilula-selo" aria-hidden="true">IA</span>
+  </button>
+
+  <section
+    id="chat-painel"
+    class="chat-painel"
+    data-chat-painel
+    role="dialog"
+    aria-labelledby="chat-titulo"
+    aria-describedby="chat-aviso"
+    hidden
+  >
+    <header class="chat-topo">
+      <svg viewBox="455 112 235 225" class="chat-marca" aria-hidden="true">
+        <path d="M513.11,327.67l-40.75-.11c-3.66,0-7.1-3.42-7.1-7.16v-191.82c0-3.66,3.49-7.11,7.12-7.12l41.66-.04c4.39,0,7.35,3.95,7.35,8.1v190.97c-.57,4.33-3.84,7.19-8.28,7.18Z"></path>
+        <path d="M676.12,288.53l-20.31,38.04c-.45.84-1.41,1.29-2.14,1.39-.85.12-2.14-.13-2.64-.97l-12.86-21.51-17.56-29.48-43.85-73.85-36.41-62.47-8.22-14.2c-.48-.82-.14-2.16.29-2.81.46-.7,1.34-1.29,2.42-1.29l52.64-.02c2.77,0,4.31,1.23,5.67,3.49l55.56,92.9,18.84,31.74,14.01,23.67c.74,1.25.91,3.27.25,4.52l-5.7,10.86Z"></path>
+      </svg>
+      <div class="chat-topo-texto">
+        <h2 id="chat-titulo" class="chat-titulo">Aurion</h2>
+        <p class="chat-subtitulo">Assistente de IA</p>
+      </div>
+      <a
+        class="chat-acao chat-acao-whatsapp"
+        href={site.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar com uma pessoa no WhatsApp (abre em nova aba)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+          ></path>
+        </svg>
+        <span class="chat-acao-rotulo">Falar com pessoa</span>
+      </a>
+      <button type="button" class="chat-acao" data-chat-fechar aria-label="Minimizar o chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 12h12"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="chat-log" data-chat-log data-lenis-prevent tabindex="-1" role="region" aria-label="Conversa com o assistente">
+      <div class="chat-msg chat-msg-ia" data-chat-saudacao>
+        <p>
+          Olá. Posso explicar os serviços e o método da Aurion, tirar dúvidas sobre o diagnóstico gratuito e marcar uma
+          conversa com a equipe.
+        </p>
+      </div>
+      <div class="chat-sugestoes" data-chat-sugestoes role="group" aria-label="Sugestões de perguntas">
+        {sugestoes.map((s) => <button type="button" class="chat-sugestao">{s}</button>)}
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-chat-anuncio></p>
+
+    <form class="chat-form" data-chat-form>
+      <label for="chat-entrada" class="sr-only">Mensagem para o assistente</label>
+      <textarea
+        id="chat-entrada"
+        class="chat-entrada"
+        data-chat-entrada
+        rows="1"
+        maxlength="2000"
+        placeholder="Pergunte à Aurion…"
+        autocomplete="off"
+        enterkeyhint="send"></textarea>
+      <button type="submit" class="chat-enviar" data-chat-enviar aria-label="Enviar mensagem">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h13M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </form>
+
+    <p id="chat-aviso" class="chat-aviso">
+      Respostas geradas por IA podem conter erros. Não guardamos a conversa.{' '}
+      <a href="/privacidade#assistente">Privacidade</a>
+    </p>
+  </section>
+</div>
+
+<script>
+  type Papel = 'user' | 'assistant';
+  interface Mensagem {
+    role: Papel;
+    content: string;
+    /** Registro interno (resumo e confirmação) que vai para a IA mas aparece como nota. */
+    nota?: boolean;
+  }
+  interface Resumo {
+    nome: string;
+    telefone: string;
+    email: string;
+    empresa: string;
+    horario: string;
+    assunto: string;
+  }
+  interface Estado {
+    mensagens: Mensagem[];
+    minimizado: boolean;
+  }
+
+  const CHAVE = 'aurion-chat-v1';
+  const PAGINAS = new Set(['/servicos', '/como-trabalhamos', '/sobre', '/contato', '/privacidade', '/seguranca', '/lavras']);
+
+  const raiz = document.querySelector<HTMLElement>('[data-chat]');
+  if (raiz) iniciar(raiz);
+
+  function iniciar(raiz: HTMLElement) {
+    const pilula = raiz.querySelector<HTMLButtonElement>('[data-chat-abrir]')!;
+    const painel = raiz.querySelector<HTMLElement>('[data-chat-painel]')!;
+    const fechar = raiz.querySelector<HTMLButtonElement>('[data-chat-fechar]')!;
+    const log = raiz.querySelector<HTMLElement>('[data-chat-log]')!;
+    const sugestoes = raiz.querySelector<HTMLElement>('[data-chat-sugestoes]')!;
+    const form = raiz.querySelector<HTMLFormElement>('[data-chat-form]')!;
+    const entrada = raiz.querySelector<HTMLTextAreaElement>('[data-chat-entrada]')!;
+    const enviar = raiz.querySelector<HTMLButtonElement>('[data-chat-enviar]')!;
+    const anuncio = raiz.querySelector<HTMLElement>('[data-chat-anuncio]')!;
+    const whatsapp = raiz.dataset.whatsapp ?? '';
+
+    // Tela cheia no celular (e no celular deitado); janela aberta por padrão só onde não cobre o dock.
+    const telaCheia = window.matchMedia('(max-width: 39.99rem), (max-height: 31.25rem)');
+    const telaLarga = window.matchMedia('(min-width: 80rem) and (min-height: 40rem)');
+
+    const estado: Estado = carregar();
+    let aberto = false;
+    let ocupado = false;
+
+    function carregar(): Estado {
+      try {
+        const bruto = sessionStorage.getItem(CHAVE);
+        if (bruto) {
+          const dado = JSON.parse(bruto) as Estado;
+          if (Array.isArray(dado.mensagens)) return { mensagens: dado.mensagens, minimizado: dado.minimizado === true };
+        }
+      } catch {
+        /* storage bloqueado */
+      }
+      return { mensagens: [], minimizado: raiz.dataset.iniciarMinimizado === 'true' };
+    }
+
+    function salvar() {
+      try {
+        sessionStorage.setItem(CHAVE, JSON.stringify(estado));
+      } catch {
+        /* storage bloqueado: a conversa só não sobrevive à troca de página */
+      }
+    }
+
+    // ---------- Abrir, fechar e modo de tela ----------
+
+    function aplicarModo() {
+      const cheia = telaCheia.matches;
+      raiz.dataset.modo = cheia ? 'cheia' : telaLarga.matches ? 'larga' : 'flutuante';
+      if (cheia && aberto) painel.setAttribute('aria-modal', 'true');
+      else painel.removeAttribute('aria-modal');
+      document.documentElement.classList.toggle('chat-travado', cheia && aberto);
+    }
+
+    function abrir(focar: boolean) {
+      aberto = true;
+      painel.hidden = false;
+      pilula.hidden = true;
+      pilula.setAttribute('aria-expanded', 'true');
+      estado.minimizado = false;
+      salvar();
+      aplicarModo();
+      rolarParaFim();
+      if (focar) entrada.focus();
+    }
+
+    function minimizar(devolverFoco: boolean) {
+      aberto = false;
+      painel.hidden = true;
+      pilula.hidden = false;
+      pilula.setAttribute('aria-expanded', 'false');
+      // Só guarda a escolha quando a janela abriria sozinha; nas outras telas ela já começa fechada.
+      if (raiz.dataset.modo === 'larga') estado.minimizado = true;
+      salvar();
+      aplicarModo();
+      if (devolverFoco) pilula.focus();
+    }
+
+    function estadoInicial() {
+      aplicarModo();
+      if (raiz.dataset.modo === 'larga' && !estado.minimizado) abrir(false);
+      else minimizar(false);
+    }
+
+    pilula.addEventListener('click', () => abrir(true));
+    fechar.addEventListener('click', () => minimizar(true));
+
+    raiz.addEventListener('keydown', (event) => {
+      if (!aberto) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        minimizar(true);
+        return;
+      }
+      // Na tela cheia o diálogo é modal: o Tab fica dentro dele.
+      if (event.key === 'Tab' && raiz.dataset.modo === 'cheia') prenderFoco(event);
+    });
+
+    function prenderFoco(event: KeyboardEvent) {
+      const focaveis = [...painel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), textarea, input:not([disabled])')].filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (event.shiftKey && document.activeElement === primeiro) {
+        event.preventDefault();
+        ultimo.focus();
+      } else if (!event.shiftKey && document.activeElement === ultimo) {
+        event.preventDefault();
+        primeiro.focus();
+      }
+    }
+
+    const aoMudarTela = () => {
+      const eraLarga = raiz.dataset.modo === 'larga';
+      aplicarModo();
+      // Ao entrar na tela larga, a janela volta a aparecer (salvo se a pessoa minimizou).
+      if (!eraLarga && raiz.dataset.modo === 'larga' && !aberto && !estado.minimizado) abrir(false);
+    };
+    telaCheia.addEventListener('change', aoMudarTela);
+    telaLarga.addEventListener('change', aoMudarTela);
+
+    // ---------- Renderização ----------
+
+    function escapar(texto: string) {
+      return texto.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+    }
+
+    function inline(texto: string) {
+      return escapar(texto)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[\s(])(\/[a-z-]+)(?=$|[\s).,;:!?])/g, (inteiro, antes: string, caminho: string) =>
+          PAGINAS.has(caminho) ? `${antes}<a href="${caminho}">${caminho}</a>` : inteiro,
+        );
+    }
+
+    /** Markdown mínimo e seguro: parágrafos, listas com "- " e negrito. Todo o resto é escapado. */
+    function paraHtml(texto: string) {
+      const blocos: string[] = [];
+      let lista: string[] = [];
+      let paragrafo: string[] = [];
+      const fecharParagrafo = () => {
+        if (paragrafo.length) blocos.push(`<p>${paragrafo.map(inline).join('<br>')}</p>`);
+        paragrafo = [];
+      };
+      const fecharLista = () => {
+        if (lista.length) blocos.push(`<ul>${lista.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`);
+        lista = [];
+      };
+      for (const linha of texto.split('\n')) {
+        const item = linha.match(/^\s*[-*•]\s+(.*)$/);
+        if (item) {
+          fecharParagrafo();
+          lista.push(item[1]);
+        } else if (!linha.trim()) {
+          fecharParagrafo();
+          fecharLista();
+        } else {
+          fecharLista();
+          paragrafo.push(linha.replace(/^#+\s*/, ''));
+        }
+      }
+      fecharParagrafo();
+      fecharLista();
+      return blocos.join('');
+    }
+
+    function rolarParaFim() {
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function bolha(papel: Papel | 'nota', conteudo = '') {
+      const el = document.createElement('div');
+      el.className = `chat-msg ${papel === 'user' ? 'chat-msg-voce' : papel === 'nota' ? 'chat-msg-nota' : 'chat-msg-ia'}`;
+      if (papel === 'user' || papel === 'nota') el.textContent = conteudo;
+      else el.innerHTML = paraHtml(conteudo);
+      log.append(el);
+      return el;
+    }
+
+    function marcarConversa() {
+      raiz.dataset.conversa = estado.mensagens.length ? 'ativa' : 'vazia';
+      sugestoes.hidden = estado.mensagens.length > 0;
+    }
+
+    function restaurar() {
+      for (const m of estado.mensagens) bolha(m.nota ? 'nota' : m.role, m.content);
+      marcarConversa();
+    }
+
+    function erroComSaida(mensagem: string) {
+      const el = bolha('assistant', mensagem);
+      el.classList.add('chat-msg-erro');
+      const saidas = document.createElement('p');
+      saidas.className = 'chat-saidas';
+      const wa = document.createElement('a');
+      wa.href = whatsapp;
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      wa.textContent = 'Falar no WhatsApp';
+      const formulario = document.createElement('a');
+      formulario.href = '/contato';
+      formulario.textContent = 'Usar o formulário';
+      saidas.append(wa, ' · ', formulario);
+      el.append(saidas);
+      anuncio.textContent = mensagem;
+    }
+
+    // ---------- Envio e leitura do streaming ----------
+
+    function definirOcupado(valor: boolean) {
+      ocupado = valor;
+      enviar.disabled = valor;
+      log.setAttribute('aria-busy', String(valor));
+    }
+
+    function ajustarAltura() {
+      entrada.style.height = 'auto';
+      entrada.style.height = `${Math.min(entrada.scrollHeight, 128)}px`;
+    }
+
+    async function perguntar(texto: string) {
+      const limpo = texto.trim();
+      if (!limpo || ocupado) return;
+
+      estado.mensagens.push({ role: 'user', content: limpo });
+      salvar();
+      bolha('user', limpo);
+      marcarConversa();
+      entrada.value = '';
+      ajustarAltura();
+      definirOcupado(true);
+
+      let atual = bolha('assistant');
+      atual.classList.add('chat-digitando');
+      atual.setAttribute('aria-label', 'O assistente está escrevendo');
+      let textoAtual = '';
+      let quadro = 0;
+      rolarParaFim();
+
+      const pintar = () => {
+        quadro = 0;
+        atual.innerHTML = paraHtml(textoAtual);
+        rolarParaFim();
+      };
+
+      const fecharTexto = () => {
+        if (quadro) cancelAnimationFrame(quadro);
+        quadro = 0;
+        atual.classList.remove('chat-digitando');
+        atual.removeAttribute('aria-label');
+        if (textoAtual.trim()) {
+          atual.innerHTML = paraHtml(textoAtual);
+          estado.mensagens.push({ role: 'assistant', content: textoAtual.trim() });
+          anuncio.textContent = textoAtual.trim();
+        } else atual.remove();
+        textoAtual = '';
+      };
+
+      try {
+        const resposta = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: estado.mensagens.map(({ role, content }) => ({ role, content })) }),
+        });
+
+        if (!resposta.ok || !resposta.body) {
+          let erro = 'Não consegui responder agora.';
+          try {
+            erro = ((await resposta.json()) as { error?: string }).error ?? erro;
+          } catch {
+            /* resposta sem JSON */
+          }
+          atual.remove();
+          erroComSaida(`${erro} Se preferir, fale com a equipe:`);
+          return;
+        }
+
+        const leitor = resposta.body.getReader();
+        const decodificador = new TextDecoder();
+        let resto = '';
+
+        for (;;) {
+          const { value, done } = await leitor.read();
+          if (done) break;
+          resto += decodificador.decode(value, { stream: true });
+          const linhas = resto.split('\n');
+          resto = linhas.pop() ?? '';
+
+          for (const linha of linhas) {
+            if (!linha.trim()) continue;
+            const evento = JSON.parse(linha) as { t: string; v?: unknown };
+            if (evento.t === 'texto' && typeof evento.v === 'string') {
+              if (!textoAtual) atual.classList.remove('chat-digitando');
+              textoAtual += evento.v;
+              if (!quadro) quadro = requestAnimationFrame(pintar);
+            } else if (evento.t === 'resumo') {
+              fecharTexto();
+              mostrarResumo(evento.v as Resumo);
+              atual = bolha('assistant');
+            } else if (evento.t === 'erro' && typeof evento.v === 'string') {
+              fecharTexto();
+              erroComSaida(evento.v);
+              atual = bolha('assistant');
+            }
+          }
+        }
+        fecharTexto();
+      } catch {
+        fecharTexto();
+        erroComSaida('A conexão caiu. Tente de novo ou fale com a equipe:');
+      } finally {
+        // Se a IA não respondeu nada, a pergunta sai do histórico para a próxima tentativa começar limpa.
+        if (estado.mensagens.at(-1)?.role === 'user') estado.mensagens.pop();
+        salvar();
+        definirOcupado(false);
+        rolarParaFim();
+        if (aberto && raiz.dataset.modo !== 'cheia') entrada.focus({ preventScroll: true });
+      }
+    }
+
+    // ---------- Cartão de confirmação do agendamento ----------
+
+    function mostrarResumo(resumo: Resumo) {
+      const linhas: [string, string][] = [
+        ['Nome', resumo.nome],
+        ['WhatsApp', resumo.telefone],
+        ['E-mail', resumo.email],
+        ['Empresa', resumo.empresa],
+        ['Preferência', resumo.horario],
+        ['Assunto', resumo.assunto],
+      ];
+      const preenchidas = linhas.filter(([, v]) => v);
+
+      estado.mensagens.push({
+        role: 'assistant',
+        nota: true,
+        content: `Resumo para conferir: ${preenchidas.map(([k, v]) => `${k}: ${v}`).join('; ')}.`,
+      });
+      salvar();
+
+      const id = `chat-lgpd-${Date.now()}`;
+      const cartao = document.createElement('div');
+      cartao.className = 'chat-cartao';
+      cartao.setAttribute('role', 'group');
+      cartao.setAttribute('aria-label', 'Confira o pedido de conversa');
+      cartao.innerHTML = `
+        <p class="chat-cartao-titulo">Confira o pedido</p>
+        <dl>${preenchidas.map(([k, v]) => `<dt>${k}</dt><dd>${escapar(v)}</dd>`).join('')}</dl>
+        <label class="chat-cartao-aceite" for="${id}">
+          <input type="checkbox" id="${id}" />
+          <span>Concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a> e com o envio destes dados à equipe.</span>
+        </label>
+        <p class="chat-cartao-erro" role="alert" hidden></p>
+        <div class="chat-cartao-botoes">
+          <button type="button" class="chat-botao chat-botao-primario" data-confirmar>Confirmar e enviar</button>
+          <button type="button" class="chat-botao" data-corrigir>Corrigir</button>
+        </div>`;
+      log.append(cartao);
+      rolarParaFim();
+
+      const aceite = cartao.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+      const confirmar = cartao.querySelector<HTMLButtonElement>('[data-confirmar]')!;
+      const corrigir = cartao.querySelector<HTMLButtonElement>('[data-corrigir]')!;
+      const erro = cartao.querySelector<HTMLElement>('.chat-cartao-erro')!;
+
+      corrigir.addEventListener('click', () => {
+        entrada.value = 'Quero corrigir: ';
+        ajustarAltura();
+        entrada.focus();
+      });
+
+      confirmar.addEventListener('click', async () => {
+        if (!aceite.checked) {
+          erro.textContent = 'Marque a concordância com a política de privacidade para enviar.';
+          erro.hidden = false;
+          aceite.focus();
+          return;
+        }
+        erro.hidden = true;
+        confirmar.disabled = true;
+        corrigir.disabled = true;
+        confirmar.textContent = 'Enviando…';
+
+        try {
+          const resposta = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nome: resumo.nome,
+              telefone: resumo.telefone,
+              email: resumo.email,
+              empresa: resumo.empresa,
+              horario: resumo.horario,
+              contexto: resumo.assunto,
+              origem: 'chat',
+              lgpd: true,
+              _hp: '',
+            }),
+          });
+          const dado = (await resposta.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+          if (!resposta.ok || !dado.ok) throw new Error(dado.error || 'Não foi possível enviar agora.');
+
+          const sucesso = 'Pedido enviado. A equipe confirma o horário pelo WhatsApp em até 2 dias úteis.';
+          cartao.classList.add('chat-cartao-enviado');
+          cartao.querySelector('.chat-cartao-aceite')?.remove();
+          cartao.querySelector('.chat-cartao-botoes')?.remove();
+          const ok = document.createElement('p');
+          ok.className = 'chat-cartao-ok';
+          ok.textContent = sucesso;
+          cartao.append(ok);
+          estado.mensagens.push({ role: 'assistant', nota: true, content: sucesso });
+          salvar();
+          anuncio.textContent = sucesso;
+        } catch (falha) {
+          erro.textContent = `${(falha as Error).message} Se preferir, chame no WhatsApp.`;
+          erro.hidden = false;
+          confirmar.disabled = false;
+          corrigir.disabled = false;
+          confirmar.textContent = 'Tentar de novo';
+        }
+      });
+    }
+
+    // ---------- Eventos ----------
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void perguntar(entrada.value);
+    });
+
+    entrada.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        void perguntar(entrada.value);
+      }
+    });
+
+    entrada.addEventListener('input', ajustarAltura);
+
+    sugestoes.addEventListener('click', (event) => {
+      const botao = (event.target as HTMLElement).closest('button');
+      if (botao) void perguntar(botao.textContent ?? '');
+    });
+
+    restaurar();
+    estadoInicial();
+    raiz.dataset.pronto = '';
+  }
+</script>
+
+<style is:global>
+  .chat {
+    --chat-fundo: rgb(20 20 20 / 0.96);
+    --chat-direita: max(1rem, var(--safe-right));
+    --chat-base: calc(var(--dock-clearance) + 0.5rem);
+    font-family: var(--font-sans);
+  }
+
+  /* Enquanto o aviso de cookies está aberto, o chat espera para não empilhar duas camadas. */
+  html[data-cookie-banner='open'] .chat {
+    display: none;
+  }
+
+  html.chat-travado {
+    overflow: hidden;
+  }
+
+  .chat:not([data-pronto]) .chat-pilula {
+    visibility: hidden;
+  }
+
+  .chat [hidden] {
+    display: none !important;
+  }
+
+  .chat-marca {
+    flex: none;
+    width: auto;
+    height: 1.1rem;
+    fill: var(--color-gold);
+  }
+
+  /* ---------- Pílula (estado minimizado) ---------- */
+
+  .chat-pilula {
+    position: fixed;
+    right: var(--chat-direita);
+    bottom: var(--chat-base);
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    width: min(16.5rem, calc(100vw - 2rem - var(--safe-left) - var(--safe-right)));
+    padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--chat-fundo);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-align: left;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(12px);
+    cursor: text;
+    -webkit-tap-highlight-color: transparent;
+    animation: chat-entrar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .chat-pilula:hover {
+    border-color: rgb(198 178 114 / 0.5);
+    color: var(--color-fg);
+    transform: translateY(-2px);
+  }
+
+  .chat-pilula:focus-visible,
+  .chat-acao:focus-visible,
+  .chat-enviar:focus-visible,
+  .chat-sugestao:focus-visible,
+  .chat-botao:focus-visible,
+  .chat a:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  .chat-pilula-texto {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-pilula-selo {
+    flex: none;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid rgb(198 178 114 / 0.4);
+    border-radius: 0.3rem;
+    color: var(--color-gold);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---------- Painel ---------- */
+
+  .chat-painel {
+    position: fixed;
+    right: var(--chat-direita);
+    bottom: var(--chat-base);
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    width: min(24rem, calc(100vw - 2rem - var(--safe-left) - var(--safe-right)));
+    max-height: calc(100dvh - var(--chat-base) - 1.5rem);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--chat-fundo);
+    color: var(--color-fg);
+    box-shadow: 0 18px 56px rgb(0 0 0 / 0.65);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+    animation: chat-entrar 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Com conversa em andamento, o painel ganha altura fixa para a rolagem não pular. */
+  .chat[data-conversa='ativa'] .chat-painel {
+    height: min(36rem, calc(100dvh - var(--chat-base) - 1.5rem));
+  }
+
+  .chat[data-modo='larga'] {
+    --chat-direita: max(1.5rem, var(--safe-right));
+    --chat-base: calc(1.5rem + var(--safe-bottom));
+  }
+
+  .chat[data-modo='larga'] .chat-painel {
+    width: 23rem;
+  }
+
+  .chat[data-modo='cheia'] .chat-painel {
+    inset: 0;
+    z-index: 60;
+    width: auto;
+    height: 100dvh;
+    max-height: none;
+    padding: var(--safe-top, 0px) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    border: 0;
+    border-radius: 0;
+    background: var(--color-bg);
+    animation-name: chat-subir;
+  }
+
+  .chat-topo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.6rem 0.7rem 0.95rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .chat-topo-texto {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-titulo {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .chat-subtitulo {
+    margin-top: 0.15rem;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .chat-acao {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    border-radius: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .chat-acao svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .chat-acao:hover {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+
+  .chat-acao-whatsapp {
+    color: var(--color-gold);
+  }
+
+  @media (max-width: 22rem) {
+    .chat-acao-rotulo {
+      display: none;
+    }
+  }
+
+  /* ---------- Mensagens ---------- */
+
+  .chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 1rem 0.95rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .chat-log:focus {
+    outline: none;
+  }
+
+  .chat-msg {
+    max-width: 88%;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .chat-msg p + p,
+  .chat-msg p + ul,
+  .chat-msg ul + p {
+    margin-top: 0.6rem;
+  }
+
+  .chat-msg ul {
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .chat-msg li::marker {
+    color: var(--color-gold);
+  }
+
+  .chat-msg strong {
+    color: var(--color-fg);
+    font-weight: 600;
+  }
+
+  .chat-msg a,
+  .chat-aviso a,
+  .chat-cartao a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .chat-msg-ia {
+    align-self: flex-start;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .chat-msg-voce {
+    align-self: flex-end;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid rgb(198 178 114 / 0.25);
+    border-radius: 0.75rem 0.75rem 0.25rem 0.75rem;
+    background: rgb(198 178 114 / 0.1);
+    white-space: pre-wrap;
+  }
+
+  .chat-msg-nota {
+    align-self: stretch;
+    max-width: none;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .chat-msg-erro {
+    color: var(--color-muted);
+  }
+
+  .chat-saidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+  }
+
+  .chat-digitando {
+    display: inline-flex;
+    gap: 0.3rem;
+    padding: 0.4rem 0;
+  }
+
+  .chat-digitando::before,
+  .chat-digitando::after {
+    content: '';
+  }
+
+  .chat-digitando::before,
+  .chat-digitando::after {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    animation: chat-ponto 1s ease-in-out infinite;
+  }
+
+  .chat-digitando::after {
+    animation-delay: 0.2s;
+  }
+
+  .chat-sugestoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chat-sugestao {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-fg);
+    font-size: 0.8rem;
+    text-align: left;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .chat-sugestao:hover {
+    border-color: rgb(198 178 114 / 0.5);
+    background: var(--color-surface-2);
+  }
+
+  /* ---------- Cartão de confirmação ---------- */
+
+  .chat-cartao {
+    align-self: stretch;
+    padding: 0.9rem;
+    border: 1px solid rgb(198 178 114 / 0.35);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    font-size: 0.8rem;
+  }
+
+  .chat-cartao-titulo {
+    margin-bottom: 0.6rem;
+    color: var(--color-gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .chat-cartao dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 0.75rem;
+  }
+
+  .chat-cartao dt {
+    color: var(--color-muted);
+  }
+
+  .chat-cartao dd {
+    overflow-wrap: anywhere;
+  }
+
+  .chat-cartao-aceite {
+    display: flex;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .chat-cartao-aceite input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.1rem;
+    accent-color: var(--color-gold);
+  }
+
+  .chat-cartao-erro {
+    margin-top: 0.6rem;
+    color: #f0a3a3;
+  }
+
+  .chat-cartao-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+
+  .chat-botao {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    color: var(--color-fg);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .chat-botao:hover:not(:disabled) {
+    border-color: rgb(198 178 114 / 0.5);
+  }
+
+  .chat-botao-primario {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .chat-botao-primario:hover:not(:disabled) {
+    background: var(--color-gold-light);
+  }
+
+  .chat-botao:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .chat-cartao-ok {
+    margin-top: 0.75rem;
+    color: var(--color-gold-light);
+    line-height: 1.5;
+  }
+
+  /* ---------- Campo de escrita ---------- */
+
+  .chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin: 0 0.75rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    transition: border-color 0.2s ease;
+  }
+
+  .chat-form:focus-within {
+    border-color: rgb(198 178 114 / 0.6);
+  }
+
+  .chat-entrada {
+    flex: 1;
+    min-height: 2.75rem;
+    max-height: 8rem;
+    padding: 0.7rem 0;
+    resize: none;
+    border: 0;
+    background: transparent;
+    color: var(--color-fg);
+    /* 16px evita o zoom automático do iOS ao focar. */
+    font-size: 1rem;
+    line-height: 1.4;
+    outline: none;
+  }
+
+  .chat-entrada::placeholder {
+    color: var(--color-muted);
+  }
+
+  .chat-enviar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.55rem;
+    background: var(--color-gold);
+    color: var(--color-bg);
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .chat-enviar svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .chat-enviar:hover:not(:disabled) {
+    background: var(--color-gold-light);
+  }
+
+  .chat-enviar:disabled {
+    opacity: 0.45;
+    cursor: progress;
+  }
+
+  .chat-aviso {
+    padding: 0.55rem 0.95rem 0.7rem;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  @media (width >= 40rem) {
+    .chat-entrada {
+      font-size: 0.875rem;
+    }
+  }
+
+  @keyframes chat-entrar {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes chat-subir {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes chat-ponto {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-pilula,
+    .chat-painel {
+      animation: none;
+    }
+
+    .chat-digitando::before,
+    .chat-digitando::after {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+</style>

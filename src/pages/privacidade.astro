@@ -41,6 +41,14 @@ import { site } from '../data/site';
           Nos formulários de projeto (Aurion Lab e Aurion Cloud), também podem ser informados empresa e tipo de
           projeto.
         </p>
+        <p id="assistente" class="scroll-mt-24">
+          <strong class="text-fg">Assistente de IA.</strong> O que você escreve no chat do site é enviado à Anthropic
+          para gerar a resposta. A conversa fica só no seu navegador (sessionStorage) e some quando você fecha a aba; a
+          Aurion não guarda o conteúdo. Se você pedir uma conversa com a equipe pelo chat, os dados do resumo (nome,
+          WhatsApp, e-mail e empresa opcionais, preferência de horário e assunto) só são enviados depois que você
+          confere, marca a concordância e toca em "Confirmar e enviar", e seguem pelo mesmo caminho do formulário. Não
+          escreva no chat dados sensíveis, como documentos, senhas ou informações de saúde.
+        </p>
         <p>
           Se você aceitar no aviso, duas medições entram. O Google Analytics 4 registra páginas acessadas, origem
           aproximada, dispositivo e navegador, e grava um cookie de medição. O Microsoft Clarity registra páginas
@@ -59,7 +67,11 @@ import { site } from '../data/site';
         <p>
           A base legal do formulário é o <strong class="text-fg">consentimento</strong> (art. 7.º, I, da LGPD),
           manifestado pela marcação do campo obrigatório. O consentimento é registrado com data e hora no e-mail
-          recebido.
+          recebido. O pedido feito pelo assistente de IA segue a mesma regra.
+        </p>
+        <p>
+          As mensagens do assistente de IA servem só para responder às suas perguntas sobre a Aurion, com base no
+          procedimento preliminar que você mesmo inicia (art. 7.º, V, da LGPD).
         </p>
         <p>
           A medição de audiência, quando aceita, serve para entender como o site é usado — inclusive por mapa de calor
@@ -81,6 +93,13 @@ import { site } from '../data/site';
           <li>
             <strong class="text-fg">Vercel</strong> — plataforma que hospeda este site. Processa a requisição do
             formulário em servidor (serverless function) sem armazenar os dados além do tempo de execução.
+          </li>
+          <li>
+            <strong class="text-fg">Anthropic (API do Claude)</strong> — gera as respostas do assistente de IA a partir
+            das mensagens do chat. O tratamento ocorre em servidores da Anthropic, inclusive fora do Brasil, e segue a{' '}
+            <a href="https://www.anthropic.com/legal/privacy" class="text-gold hover:underline" target="_blank" rel="noopener noreferrer">política de privacidade da Anthropic</a>,
+            que define o prazo de retenção desses dados. Pelos termos comerciais da API, por padrão esses dados não são
+            usados para treinar modelos.
           </li>
           <li>
             <strong class="text-fg">Google Analytics 4 (Google LLC)</strong> — recebe dados de navegação somente
@@ -134,6 +153,11 @@ import { site } from '../data/site';
             (localStorage), não em cookie, quando você aceita ou recusa, para que o aviso não reapareça a cada visita.
           </li>
           <li>
+            <strong class="text-fg">Conversa do assistente de IA</strong> — guardada no armazenamento da sessão do
+            navegador (sessionStorage), não em cookie, para a conversa continuar quando você troca de página. Ela é
+            apagada quando a aba é fechada.
+          </li>
+          <li>
             <strong class="text-fg">Cookies técnicos da hospedagem</strong> — a plataforma que serve o site (Vercel)
             pode definir cookies estritamente necessários à segurança e à entrega da página. A Aurion não usa esses
             cookies para medir audiência.
@@ -174,8 +198,9 @@ import { site } from '../data/site';
       <div class="grid gap-3">
         <h2 class="text-base font-semibold text-fg">8. Segurança</h2>
         <p>
-          O formulário trafega por HTTPS com TLS. A API de envio valida a origem da requisição, aplica limite de
-          tentativas por IP e utiliza um campo honeypot para reduzir envios automatizados. As credenciais de acesso
+          O formulário e o chat trafegam por HTTPS com TLS. As APIs do site validam a origem da requisição e aplicam
+          limite de tentativas por IP; o formulário usa ainda um campo honeypot para reduzir envios automatizados. O
+          assistente de IA não envia e-mails sozinho: o envio depende da sua confirmação. As credenciais de acesso
           ao e-mail corporativo não estão no código-fonte do site.
         </p>
       </div>
