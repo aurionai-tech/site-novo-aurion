@@ -15,7 +15,7 @@ const MAX_TOOL_ROUNDS = 3;
 const isRateLimited = createRateLimiter(30, 15 * 60 * 1000);
 
 const MENSAGEM_FALHA =
-  'Não consegui responder agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';
+  'Não consegui responder agora. Tente de novo ou chame no WhatsApp.';
 
 /** Dados que o servidor validou e o navegador mostra no cartão de confirmação. */
 export interface ResumoAgendamento {
@@ -150,7 +150,7 @@ export async function handleChat({ payload, origin, requestOrigin, siteOrigin, i
           const mensagem = await stream.finalMessage();
 
           if (mensagem.stop_reason === 'refusal') {
-            enviar({ t: 'erro', v: 'Não posso ajudar com isso por aqui. Para outros assuntos, fale com a equipe pelo WhatsApp.' });
+            enviar({ t: 'erro', v: 'Não posso ajudar com isso aqui. Para outros assuntos, chame no WhatsApp.' });
             break;
           }
 

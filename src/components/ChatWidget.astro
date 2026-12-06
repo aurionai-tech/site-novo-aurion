@@ -4,7 +4,7 @@ import { site } from '../data/site';
 // No /contato o formulário é o protagonista: o chat começa minimizado.
 const iniciarMinimizado = Astro.url.pathname.replace(/\/$/, '') === '/contato';
 
-const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês fazem?', 'Quero agendar uma conversa'];
+const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero agendar uma conversa'];
 ---
 
 <div
@@ -64,10 +64,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
 
     <div class="chat-log" data-chat-log data-lenis-prevent tabindex="-1" role="region" aria-label="Conversa com o assistente">
       <div class="chat-msg chat-msg-ia" data-chat-saudacao>
-        <p>
-          Olá. Posso explicar os serviços e o método da Aurion, tirar dúvidas sobre o diagnóstico gratuito e marcar uma
-          conversa com a equipe.
-        </p>
+        <p>Olá. Tire dúvidas sobre a Aurion e o <strong>diagnóstico gratuito</strong>, ou marque uma conversa com a equipe.</p>
       </div>
       <div class="chat-sugestoes" data-chat-sugestoes role="group" aria-label="Sugestões de perguntas">
         {sugestoes.map((s) => <button type="button" class="chat-sugestao">{s}</button>)}
@@ -95,7 +92,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
     </form>
 
     <p id="chat-aviso" class="chat-aviso">
-      Respostas geradas por IA podem conter erros. Não guardamos a conversa.{' '}
+      A IA pode errar. A conversa não fica salva.{' '}
       <a href="/privacidade#assistente">Privacidade</a>
     </p>
   </section>
@@ -255,8 +252,12 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
     }
 
     function inline(texto: string) {
-      return escapar(texto)
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      return (
+        escapar(texto)
+          // Perguntas da IA ao visitante (ex.: "Quer marcar uma conversa?") em negrito, para o próximo passo saltar aos olhos.
+          .replace(/([^.!?:\s][^.!?:]*\?)/g, '<strong class="chat-pergunta">$1</strong>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      )
         .replace(/(^|[\s(])(\/[a-z-]+)(?=$|[\s).,;:!?])/g, (inteiro, antes: string, caminho: string) =>
           PAGINAS.has(caminho) ? `${antes}<a href="${caminho}">${caminho}</a>` : inteiro,
         );
@@ -400,7 +401,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
             /* resposta sem JSON */
           }
           atual.remove();
-          erroComSaida(`${erro} Se preferir, fale com a equipe:`);
+          erroComSaida(`${erro} Fale com a equipe:`);
           return;
         }
 
@@ -473,11 +474,11 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
       cartao.setAttribute('role', 'group');
       cartao.setAttribute('aria-label', 'Confira o pedido de conversa');
       cartao.innerHTML = `
-        <p class="chat-cartao-titulo">Confira o pedido</p>
+        <p class="chat-cartao-titulo">Confira seus dados</p>
         <dl>${preenchidas.map(([k, v]) => `<dt>${k}</dt><dd>${escapar(v)}</dd>`).join('')}</dl>
         <label class="chat-cartao-aceite" for="${id}">
           <input type="checkbox" id="${id}" />
-          <span>Concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a> e com o envio destes dados à equipe.</span>
+          <span>Aceito a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a> e o envio destes dados.</span>
         </label>
         <p class="chat-cartao-erro" role="alert" hidden></p>
         <div class="chat-cartao-botoes">
@@ -500,7 +501,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
 
       confirmar.addEventListener('click', async () => {
         if (!aceite.checked) {
-          erro.textContent = 'Marque a concordância com a política de privacidade para enviar.';
+          erro.textContent = 'Marque o aceite para enviar.';
           erro.hidden = false;
           aceite.focus();
           return;
@@ -529,7 +530,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
           const dado = (await resposta.json().catch(() => ({}))) as { ok?: boolean; error?: string };
           if (!resposta.ok || !dado.ok) throw new Error(dado.error || 'Não foi possível enviar agora.');
 
-          const sucesso = 'Pedido enviado. A equipe confirma o horário pelo WhatsApp em até 2 dias úteis.';
+          const sucesso = 'Pedido enviado. Confirmamos o horário pelo WhatsApp em até 2 dias úteis.';
           cartao.classList.add('chat-cartao-enviado');
           cartao.querySelector('.chat-cartao-aceite')?.remove();
           cartao.querySelector('.chat-cartao-botoes')?.remove();
@@ -541,7 +542,7 @@ const sugestoes = ['Como funciona o diagnóstico?', 'Quais serviços vocês faze
           salvar();
           anuncio.textContent = sucesso;
         } catch (falha) {
-          erro.textContent = `${(falha as Error).message} Se preferir, chame no WhatsApp.`;
+          erro.textContent = `${(falha as Error).message} Ou chame no WhatsApp.`;
           erro.hidden = false;
           confirmar.disabled = false;
           corrigir.disabled = false;
