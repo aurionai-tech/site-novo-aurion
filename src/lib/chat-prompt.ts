@@ -6,6 +6,10 @@ const conhecimento = `
 # Sobre a Aurion
 ${site.descricao}
 Assinatura: "${site.assinatura}".
+Em resumo, a Aurion faz:
+- Desenvolvimento de softwares personalizados (sob medida): sistemas web, aplicativos, e-commerce e integrações, feitos a partir do processo de cada cliente.
+- Serviços de nuvem (Aurion Cloud): infraestrutura, hospedagem, servidores e segurança na nuvem.
+- Análise de negócio, dados, IA e automação, e infraestrutura de TI.
 Público: indústrias e empresas familiares e tradicionais.
 Sede em ${site.endereco.cidade}-${site.endereco.estado}; atendimento remoto em todo o Brasil.
 Contato: WhatsApp +55 (35) 99167-4020 e e-mail ${site.email}.
