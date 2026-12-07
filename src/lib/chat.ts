@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { ANTHROPIC_API_KEY } from 'astro:env/server';
 import { CHAT_SYSTEM_PROMPT } from './chat-prompt';
+import { registrarConversa } from './chat-registro';
 import { EMAIL_REGEX } from './contact-mail';
 import { MENSAGEM_TELEFONE_INVALIDO, telefoneBrasileiroValido } from './phone';
 import { createRateLimiter, isAllowedOrigin } from './request-guard';
@@ -130,6 +131,7 @@ export async function handleChat({ payload, origin, requestOrigin, siteOrigin, i
     async start(controller) {
       const enviar = (evento: Evento) => controller.enqueue(encoder.encode(`${JSON.stringify(evento)}\n`));
       const messages = [...historico];
+      let resposta = '';
 
       try {
         for (let rodada = 0; rodada < MAX_TOOL_ROUNDS; rodada++) {
@@ -145,7 +147,10 @@ export async function handleChat({ payload, origin, requestOrigin, siteOrigin, i
             },
             { signal },
           );
-          stream.on('text', (delta) => enviar({ t: 'texto', v: delta }));
+          stream.on('text', (delta) => {
+            resposta += delta;
+            enviar({ t: 'texto', v: delta });
+          });
 
           const mensagem = await stream.finalMessage();
 
@@ -195,6 +200,15 @@ export async function handleChat({ payload, origin, requestOrigin, siteOrigin, i
         // Se a pessoa fechou a aba, o fluxo já foi cancelado e fechar de novo lança erro.
         try {
           if (!signal.aborted) enviar({ t: 'fim' });
+        } catch {
+          /* fluxo já encerrado */
+        }
+        // Salva antes de fechar: depois disso a função pode ser encerrada pela hospedagem.
+        await registrarConversa((payload as { conversa?: unknown }).conversa, [
+          ...historico.map((m) => ({ role: m.role, content: String(m.content) })),
+          ...(resposta.trim() ? [{ role: 'assistant', content: resposta.trim() }] : []),
+        ]);
+        try {
           controller.close();
         } catch {
           /* fluxo já encerrado */

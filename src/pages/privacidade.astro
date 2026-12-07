@@ -43,8 +43,10 @@ import { site } from '../data/site';
         </p>
         <p id="assistente" class="scroll-mt-24">
           <strong class="text-fg">Assistente de IA.</strong> O que você escreve no chat do site é enviado à Anthropic
-          para gerar a resposta. A conversa fica só no seu navegador (sessionStorage) e some quando você fecha a aba; a
-          Aurion não guarda o conteúdo. Se você pedir uma conversa com a equipe pelo chat, os dados do resumo (nome,
+          para gerar a resposta. No seu navegador (sessionStorage), a conversa some quando você fecha a aba. A Aurion também
+          guarda uma cópia por 30 dias, para entender as dúvidas e melhorar o atendimento. Essa cópia não leva seu
+          endereço IP, e e-mails, telefones e números de documento são ocultados automaticamente antes de salvar;
+          outras informações que você escrever, como seu nome, ficam no texto. Se você pedir uma conversa com a equipe pelo chat, os dados do resumo (nome,
           WhatsApp, e-mail e empresa opcionais, preferência de horário e assunto) só são enviados depois que você
           confere, marca a concordância e toca em "Confirmar e enviar", e seguem pelo mesmo caminho do formulário. Não
           escreva no chat dados sensíveis, como documentos, senhas ou informações de saúde.
@@ -71,7 +73,8 @@ import { site } from '../data/site';
         </p>
         <p>
           As mensagens do assistente de IA servem só para responder às suas perguntas sobre a Aurion, com base no
-          procedimento preliminar que você mesmo inicia (art. 7.º, V, da LGPD).
+          procedimento preliminar que você mesmo inicia (art. 7.º, V, da LGPD). A cópia guardada por 30 dias serve
+          para melhorar as respostas e o conteúdo do site, com base no legítimo interesse (art. 7.º, IX).
         </p>
         <p>
           A medição de audiência, quando aceita, serve para entender como o site é usado — inclusive por mapa de calor
@@ -92,7 +95,8 @@ import { site } from '../data/site';
           </li>
           <li>
             <strong class="text-fg">Vercel</strong> — plataforma que hospeda este site. Processa a requisição do
-            formulário em servidor (serverless function) sem armazenar os dados além do tempo de execução.
+            formulário em servidor (serverless function) sem armazenar os dados além do tempo de execução, e guarda a
+            cópia das conversas do assistente em armazenamento privado, em São Paulo.
           </li>
           <li>
             <strong class="text-fg">Anthropic (API do Claude)</strong> — gera as respostas do assistente de IA a partir
@@ -129,6 +133,7 @@ import { site } from '../data/site';
           Caso não haja continuidade após o diagnóstico, os dados são eliminados em até 12 (doze) meses a partir do
           último contato, salvo obrigação legal de retenção.
         </p>
+        <p>A cópia das conversas do assistente de IA é apagada 30 dias depois da última mensagem.</p>
         <p>
           A preferência do aviso fica no navegador, no armazenamento local, até você limpar esse armazenamento ou mudar
           a escolha pelo link "Cookies" no rodapé. Se você recusar depois de ter aceitado, o Google Analytics e o

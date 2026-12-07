@@ -95,7 +95,7 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
     </form>
 
     <p id="chat-aviso" class="chat-aviso">
-      A IA pode errar. A conversa não fica salva.{' '}
+      A IA pode errar. A conversa é registrada por 30 dias.{' '}
       <a href="/privacidade#assistente">Privacidade</a>
     </p>
   </section>
@@ -120,6 +120,8 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
   interface Estado {
     mensagens: Mensagem[];
     minimizado: boolean;
+    /** Número aleatório que agrupa as mensagens da mesma conversa no registro. */
+    conversa?: string;
   }
 
   const CHAVE = 'aurion-chat-v1';
@@ -153,7 +155,7 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
         const bruto = sessionStorage.getItem(CHAVE);
         if (bruto) {
           const dado = JSON.parse(bruto) as Estado;
-          if (Array.isArray(dado.mensagens)) return { mensagens: dado.mensagens, minimizado: dado.minimizado === true };
+          if (Array.isArray(dado.mensagens)) return { mensagens: dado.mensagens, minimizado: dado.minimizado === true, conversa: dado.conversa };
         }
       } catch {
         /* storage bloqueado */
@@ -362,6 +364,7 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
       entrada.value = '';
       ajustarAltura();
       definirOcupado(true);
+      estado.conversa ??= crypto.randomUUID();
 
       let atual = bolha('assistant');
       atual.classList.add('chat-digitando');
@@ -393,7 +396,7 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
         const resposta = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: estado.mensagens.map(({ role, content }) => ({ role, content })) }),
+          body: JSON.stringify({ conversa: estado.conversa, messages: estado.mensagens.map(({ role, content }) => ({ role, content })) }),
         });
 
         if (!resposta.ok || !resposta.body) {
