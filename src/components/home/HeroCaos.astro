@@ -58,15 +58,22 @@ const fases = [
           <div class="relative h-px bg-line">
             <span data-fase-barra class="absolute inset-0 origin-left bg-gold" style="scale: 0 1"></span>
           </div>
-          <ol class="mt-4 grid lg:grid-cols-3 lg:gap-8">
+          <ol class="mt-4 grid grid-cols-3 gap-x-3 gap-y-2 sm:gap-x-5 lg:gap-8">
             {
               fases.map((f, i) => (
                 <li data-fase data-active={i === 0 ? '' : undefined} class="fase">
-                  <p class="text-[11px] font-medium tracking-[0.25em] uppercase">
-                    <span class="mr-2 text-gold">0{i + 1}</span>
-                    {f.titulo}
-                  </p>
-                  <p class="mt-2 hidden text-sm leading-relaxed text-muted lg:block">{f.texto}</p>
+                  <button
+                    type="button"
+                    data-fase-ir={i}
+                    class="fase-botao"
+                    aria-current={i === 0 ? 'step' : undefined}
+                  >
+                    <p class="text-[10px] leading-snug font-medium tracking-[0.14em] uppercase sm:text-[11px] sm:tracking-[0.2em] lg:tracking-[0.25em]">
+                      <span class="mr-2 text-gold">0{i + 1}</span>
+                      {f.titulo}
+                    </p>
+                    <p class="mt-2 hidden text-sm leading-relaxed text-muted lg:block">{f.texto}</p>
+                  </button>
                 </li>
               ))
             }
@@ -257,20 +264,46 @@ const fases = [
     transition: opacity 0.5s ease;
   }
 
-  .fase[data-active] {
+  .fase[data-active],
+  .fase[data-active]:hover,
+  .fase[data-active]:focus-within {
     opacity: 1;
   }
 
-  @media (width < 64rem) {
-    .fase:not([data-active]) {
-      display: none;
+  .fase:focus-within {
+    opacity: 0.75;
+  }
+
+  @media (hover: hover) {
+    .fase:hover {
+      opacity: 0.75;
     }
   }
 
-  /* Em landscape as três fases voltam a aparecer, em coluna à direita. */
-  @media (max-width: 63.99rem) and (max-height: 500px) and (orientation: landscape) {
-    .fase:not([data-active]) {
-      display: block;
+  .fase-botao {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    user-select: none;
+  }
+
+  .fase-botao:focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  @media (width < 64rem) and (orientation: portrait) {
+    .fase-botao {
+      min-height: 2.75rem;
     }
   }
 

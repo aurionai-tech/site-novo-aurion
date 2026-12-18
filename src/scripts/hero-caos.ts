@@ -204,6 +204,9 @@ export function initHeroCaos(section: HTMLElement, criarCena: CriarCena) {
   let progress = reduceMotion ? 1 : 0;
   let target = progress;
   let faseAtiva = -1;
+  // Dentro de cada faixa (caos, fluxo, símbolo) a cena já está legível.
+  const ALVOS_FASE = [0.1, 0.38, 0.94];
+  let trigger: { start: number; end: number } | null = null;
   const start = performance.now();
   let ultimaChave = '';
 
@@ -254,11 +257,41 @@ export function initHeroCaos(section: HTMLElement, criarCena: CriarCena) {
     const index = progress < 0.26 ? 0 : progress < 0.6 ? 1 : 2;
     if (index !== faseAtiva) {
       faseAtiva = index;
-      fases.forEach((el, i) => el.toggleAttribute('data-active', i === index));
+      fases.forEach((el, i) => {
+        const ativa = i === index;
+        el.toggleAttribute('data-active', ativa);
+        const botao = el.querySelector('button');
+        if (!botao) return;
+        if (ativa) botao.setAttribute('aria-current', 'step');
+        else botao.removeAttribute('aria-current');
+      });
     }
     barra?.style.setProperty('scale', `${progress} 1`);
     if (cue) cue.style.opacity = String(1 - clamp01(progress * 25));
   };
+
+  const irParaFase = (index: number) => {
+    const alvo = ALVOS_FASE[index];
+    if (alvo == null) return;
+    if (reduceMotion || !trigger) {
+      progress = target = alvo;
+      faseAtiva = -1;
+      atualizarFase();
+      draw(performance.now());
+      return;
+    }
+    const y = trigger.start + (trigger.end - trigger.start) * alvo;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(y, { force: true, duration: 0.9 });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  };
+
+  section.querySelectorAll<HTMLButtonElement>('[data-fase-ir]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const index = Number(btn.dataset.faseIr);
+      if (Number.isInteger(index)) irParaFase(index);
+    });
+  });
 
   let animandoCena = false;
   const draw = (now: number) => {
@@ -290,7 +323,7 @@ export function initHeroCaos(section: HTMLElement, criarCena: CriarCena) {
   // Com o símbolo completo e a rolagem parada, a cena fica estática e o loop dorme.
   const parado = () => progress > 0.97 && Math.abs(target - progress) < 0.0005 && !animandoCena;
 
-  const trigger = ScrollTrigger.create({
+  trigger = ScrollTrigger.create({
     trigger: section,
     start: 'top top',
     end: 'bottom bottom',
