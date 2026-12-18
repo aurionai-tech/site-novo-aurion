@@ -536,7 +536,7 @@ const sugestoes = ['Como é o diagnóstico?', 'Quais são os serviços?', 'Quero
           const dado = (await resposta.json().catch(() => ({}))) as { ok?: boolean; error?: string };
           if (!resposta.ok || !dado.ok) throw new Error(dado.error || 'Não foi possível enviar agora.');
 
-          const sucesso = 'Pedido enviado. Confirmamos o horário pelo WhatsApp em até 2 dias úteis.';
+          const sucesso = 'Pedido enviado. Confirmamos o horário pelo WhatsApp no mesmo dia.';
           cartao.classList.add('chat-cartao-enviado');
           cartao.querySelector('.chat-cartao-aceite')?.remove();
           cartao.querySelector('.chat-cartao-botoes')?.remove();
